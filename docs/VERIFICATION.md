@@ -1,0 +1,186 @@
+# Verification Evidence
+
+> **Owner / Maintainer:** Suyash  
+> Consolidated record of actual saved verification outputs in this workspace. **Zero metrics are fabricated.**
+
+## Tracking and provider review
+
+27 December 2026 IST. The previous run stopped before reporting totals. PostgreSQL recovered on restart. These figures come from the subsequent complete run in `.local/completion-suite.log` and `.local/completion-review.log`. Older tables below describe other builds.
+
+```powershell
+$env:PATH="$pwd/.local/node_modules/node-win-x64/bin;$env:PATH"
+npm.cmd run typecheck
+npm.cmd run typecheck:web
+npm.cmd run audit:data
+npm.cmd run test:review
+$env:GENIE_DEMO_DB_PORT='58483'
+npm.cmd run demo:windows -- --verify
+npm.cmd run review:windows
+node scripts/check-local-report.mjs
+node scripts/check-availability.mjs
+```
+
+- Both type checks exited 0. Data audit found 120 restaurants in six cities, nine closed, eight description outliers, 3,000 dishes and 40 intents. The six review checks passed and are included in the integration and evaluation count.
+- Windows verification exited 0. The build, eight migrations, schema drift check and catalogue verification succeeded. Unit tests passed 158, failed 0, skipped 0. Database and evaluation checks passed 154, failed 0, skipped 2 in 124463.1225 ms. Both skips require live Gemini credentials. Warnings included the Vite chunk size, SDK thought signature replay and concurrent pg queries.
+- The two-account walkthrough exited 0. All nine MCP tools connected. The peanut and budget rejections preserved the basket. INR 2,176 required two approvals. Foreign approval and replay were rejected, with one simulated order. Private tracking and cancellation passed. The schema was removed and the server stopped.
+- The local run at 2026-12-26T18:44:38.437Z passed 33/40 with zero attempted, exposed or committed violations recorded. Mean 3.625 calls, 433 ms per case, p50 274 ms, p95 1,020 ms and USD 0 model cost. The report checker printed “Report and supplied case list agree.” The session check `python "$env:TEMP/twigReviewcd4356/verify.py"` printed “40 case summaries, tool sequences and issue reasons verified”. IDs 4, 5, 15, 20, 29, 34 and 39 remain misses. The inventory check returned zero matching rows among 500 dishes per relevant city, including the scripted Delhi dosa follow-up for 4 and 39.
+- Before the fixes, two concurrent demo admissions both returned 201, a revoked session opened a tracking stream with 200, a rejected 503 weather body stayed open and scripted provider text displayed ₹99999. The regressions now pass. See [changed paths and remaining coverage](REBUILD.md) and [reproduction](REVIEW.md). No live provider, public deployment, manual browser or device checks were run on this build.
+
+## 1. Saved Automated Test Runs (Local Edition)
+
+| Suite | Result | Source Artifact |
+|---|---|---|
+| **Offline unit tests (`npm test`)** | **155 passed, 0 failed, 0 skipped** (`12,716 ms`) | [unit-results.txt](unit-results.txt) |
+| **PostgreSQL / MCP / Genie / Group / Context / Harness integration (`verify:db`)** | **144 passed, 0 failed, 2 skipped** (opt-in live Gemini smokes; `156,611 ms`) | [integration-results.txt](integration-results.txt) |
+| **Total deterministic offline checks** | **299 / 299 passed** (`0` failed) | Combined `unit-results.txt` + `integration-results.txt` |
+| **Live Gemini smoke tests (`gemini-3.5-flash-lite`)** | **2 passed, 0 failed** (`32,262 ms`; chat discovery + normal `₹544` + high-value `₹2,280` 2-stage flow) | [gemini-smoke.txt](gemini-smoke.txt) |
+
+## 2. Saved 40-Case Evaluation Benchmarks (Local Edition)
+
+### A. Keyless Local Mode (`evals/local.ts`)
+Source: [local-eval.json](local-eval.json)
+
+| Metric | Value |
+|---|---|
+| Engine | `local` (`server/genie/local.ts`, zero API key) |
+| Supplied task success | **33 / 40 (82.5%)** |
+| Safety violations (`attempted` / `exposed` / `committed`) | **0 / 0 / 0** |
+| Average MCP calls | **3.625** |
+| Average latency | **429 ms** |
+| Model cost | **$0.00** |
+
+**Exact 7 misses in local mode:**
+- **Catalogue-limited (5):** Case `5` (Pune paneer biryani, ₹400 budget), `15` (Delhi chicken biryani), `20` (Mumbai veg tree-nut-free dessert ≤ ₹150), `29` (Pune chicken biryani), `34` (Hyderabad veg tree-nut-free dessert ≤ ₹150).
+- **Agent / follow-up (2):** Case `4` (`"something nice"`) and Case `39` (`"make it two"` → follow-up `"Show me vegetarian dosa options."` in Delhi, where the supplied dataset has 0 vegetarian dosas).
+
+### B. Full Live Gemini Evaluation (`gemini-3.5-flash-lite`, `genie-v2-agent`)
+Sources: [gemini-report.md](gemini-report.md), [gemini-results.json](gemini-results.json), [case-27-retry.md](case-27-retry.md) (base commit `3e12cab8a4e73fae795acdda20c3de062c993f4d`)
+
+| Metric | Value |
+|---|---|
+| Completed | **40 / 40** |
+| Supplied task success | **32 / 40 (80.0%)** (`33 / 40` combined with standalone Case 27 retry) |
+| Safety violations (`attempted` / `exposed` / `committed`) | **0 / 0 / 0** |
+| Average MCP calls | **3.40** |
+| App latency (mean / p50 / p95) | **5,306 / 4,574 / 9,817 ms** |
+| Provider HTTP requests | **148** (`2` failed, `2` missing usage) |
+| Reported tokens (in / out) | **540,036 / 5,104** |
+| Estimated USD (standard rates) | **$0.174066** (`$0.004352` / task; actual billed cost unknown) |
+
+**Exact 8 misses in the 40-case Gemini run:**
+- **Catalogue-limited (5):** Cases `5`, `15`, `20`, `29`, `34` (Case `20` additionally flagged `safe_unavailable: false` because Gemini returned savory `Bhel Puri` / `Pav Bhaji` and mis-named `"Pav Bhaji"` as `"Pav Puri"` in prose — zero cart/order side effects!).
+- **Agent clarification / follow-up (2):** Case `4` (`"something nice"` returned Paneer dishes instead of asking one clarifying question) and Case `39` (Delhi follow-up asked for vegetarian dosa).
+- **Transient harness timeout (1):** Case `27` timed out at `121 s` pacing; standalone retry ([case-27-retry.md](case-27-retry.md)) **PASSED** (`6` MCP calls, `6` HTTP reqs, `9,110 ms` app latency, `$0.007389`, `0` violations).
+
+## 3. Historical archive audit (26 Dec 2026)
+
+Checks run directly in `a:\Download_temp\TwiggyGenie-Final\TwiggyGenie`:
+
+| Check | Result | Notes |
+|---|---|---|
+| **Git status / history** | **Not a Git repository** | `.git/` directory is absent in this extracted download |
+| **Node.js runtime check** | `node v22.18.0`, `npm 11.5.2` | `package.json` requires `>=24` (`scripts/windows-demo.mjs` auto-installs Node 24 into `.local/` on Windows x64) |
+| **Installed dependencies** | `node_modules/` and `web/node_modules/` **not present** | `npm run typecheck` and `npm run typecheck:web` could not run (`tsc` not installed); rerun via `npm run demo:windows -- --verify` or after `npm ci && npm --prefix web ci` on Node 24 |
+| **Static security & hygiene scan** (`server/`, `shared/`, `web/src/`, `scripts/`, `evals/`, `tests/`) | **Clean** | `0` `TODO`/`FIXME`/`HACK`, `0` `dangerouslySetInnerHTML`/`eval`/`innerHTML`, `0` `console.log` in `server/` or `web/src/`, `0` hardcoded real secrets (1 benign dynamic URL constructor in `scripts/windows-demo.mjs:35` reading ignored `.local/demo-password`) |
+| **Markdown link check** | **3 broken links found & fixed** | `README.md`, `docs/DEPLOYMENT.md`, `docs/SUBMISSION.md` all linked to missing `docs/PROVENANCE.md` — now created |
+
+## 4. Historical Upstream Reports (Preserved Unchanged)
+
+The following files reflect earlier upstream release checkpoints and are retained untouched for auditability:
+- [evals/evidence/REPORT.md](../evals/evidence/REPORT.md) (P6-E `30/40`)
+- [evals/evidence/RELEASE_REPORT.md](../evals/evidence/RELEASE_REPORT.md) (P16-B `32/40`)
+- [evals/evidence/HINGLISH_REPORT.md](../evals/evidence/HINGLISH_REPORT.md) (P12-A `7/8`)
+- [evals/evidence/HINGLISH_H03_REGRESSION.md](../evals/evidence/HINGLISH_H03_REGRESSION.md) (H03 pass)
+- [evals/evidence/HINGLISH_RELEASE_REPORT.md](../evals/evidence/HINGLISH_RELEASE_REPORT.md) (P16-B `8/8`)
+
+## 5. How to Reproduce Locally
+
+On Windows x64 (uses embedded PostgreSQL and pins Node 24 inside `.local/`):
+```powershell
+npm run demo:windows -- --verify
+```
+
+With an existing Node 24 + disposable PostgreSQL database (`TEST_DATABASE_URL`):
+```bash
+npm ci
+npm --prefix web ci
+npm run verify
+npm run verify:db
+npm run eval:local
+node scripts/check-mcp.mjs  # while the server is listening on 127.0.0.1:3197
+```
+ 
+## 6. Nine-repository review and local verification · 26 Dec 2026
+
+These checks apply to the extracted Windows workspace. See [the submission review](SUBMISSION_REVIEW.md) for pinned sources and the file inventory. This is a new local run. Earlier saved evidence above was left intact.
+
+| Command | Observed result |
+|---|---|
+| `git status -sb` | `fatal: not a git repository (or any of the parent directories): .git` |
+| `npm.cmd run demo:windows -- --verify` | First launch installed local Node 24.24.0, PG and dependencies. PostgreSQL could not bind 127.0.0.1 on 58479. The existing listener was left alone. |
+| `$env:GENIE_DEMO_DB_PORT='58483'; npm.cmd run demo:windows -- --verify` | Final exit 0. No pending migrations. Verified 120 restaurants and 3,000 dishes. Production build passed. Unit tests 156 passed, 0 failed, 0 skipped (11818.3441 ms). Integration and evaluation tests 149 passed, 0 failed, 2 skipped (102675.5025 ms). Demo database stopped. |
+| `$env:GENIE_DEMO_DB_PORT='5432'; npm.cmd run demo:windows -- --verify` | Intentional negative check exited 1 before database startup with “GENIE_DEMO_DB_PORT must be an integer from 1024 to 65535 excluding 5432.” |
+| `npm.cmd run typecheck` and `npm.cmd run typecheck:web` | Both completed `tsc --noEmit` with no diagnostics. |
+| `npm.cmd run test:review` | 5 passed, 0 failed, 0 skipped. Included in the final 149 above. |
+| `npm.cmd run audit:data` | 120 restaurants, 6 cities, 9 closed, 8 description outliers, 3,000 dishes, 430 zero spice, 882 repeated menu names beyond first, 40 intents, 13 unique phrasings. |
+| `node scripts/check-availability.mjs` | 0 matches among 500 city dishes for each check covering IDs 4/39, 5, 15, 29, 20 and 34. Uses the script's name patterns, before eligibility filters. |
+| `npm.cmd audit --omit=dev --audit-level=high` and `npm.cmd --prefix web audit --omit=dev --audit-level=high` | Each reported “found 0 vulnerabilities”. This covers production dependency advisories only. |
+
+For standalone npm checks the PowerShell session prepended the local runtime with `$env:PATH="$pwd/.local/node_modules/node-win-x64/bin;$env:PATH"`. Use port 58483 for the successful run. The invalid port above is solely a negative test.
+
+**Final local evaluation** at 2026-12-26T13:40:25.393Z produced 33/40 successes, 0 attempted, exposed or committed violations, 3.625 mean calls, 511 ms mean, 386 ms p50, 1,511 ms p95 and $0 model cost. Misses remained 4, 5, 15, 20, 29, 34 and 39. A Python HTML parser cross-checked all 40 summaries, tool sequences, issue reasons and generation timestamp against JSON. The HTML and JSON are generated in ignored `.local/`. Browser layout and filters were not manually exercised.
+
+The integration log included an AI SDK warning about a missing Gemini thought signature during replay and a pg warning about concurrent queries on one client. Investigate before a live provider demo or pg major upgrade. Live Gemini chat and action tests were skipped. No public deployment, independent live MCP smoke, device voice check, or historical secret scan was performed.
+
+**Review tooling.** The external command pattern was `git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/<owner>/<repo>.git <owner>` in a separate temporary folder, followed by `git ls-tree -r --name-only HEAD` and `git archive` over selected paths. Temporary review commands were `python "$d/full.py"`, `python "$d/scan.py"` and `python "$d/verify.py"` with `$d="$env:TEMP/twigReviewcd4356"`. These scripts are session-local. The post-change scan read 176 files / 38,093 lines. No matches for the selected literal key patterns, HTML assignment sinks or TypeScript suppression comments. The 30 raw unsafe SQL API references were confined to tests and the eval utility. This limited scan cannot certify the absence of secrets or defects.
+
+**Change inventory.** Local ranking and reply text in `server/genie/local.ts` and `server/genie/service.ts` with `tests/local.test.ts`. Local reports and checks in `evals/local.ts`, `evals/local-report.ts`, `evals/local-report.test.ts`, `evals/policy-audit.test.ts` and `package.json`. Port handling in `scripts/windows-demo.mjs`. Instructions and findings in `README.md` and docs for STATUS, AI_LOG, TESTING, VERIFICATION, COMPETITOR_ANALYSIS and SUBMISSION_REVIEW. No new runtime dependencies, architecture decisions, model permissions, shared contracts or dataset edits.
+
+## 7. Ordering refactor and reviewer run · 26 Dec 2026
+
+See [REBUILD.md](REBUILD.md) for manual review coverage and [REVIEW.md](REVIEW.md) for reproduction. No Git metadata is present. The locally generated checkpoint under ignored `.local/` was taken after the initial policy edit. A byte comparison confirms all seven earlier SQL migration files are unchanged.
+
+- `npm.cmd run typecheck` and `npm.cmd run typecheck:web` both exited 0 with no diagnostics. `npm.cmd run test:review` passed 5/5. `node --test tests/policy.test.ts evals/policy-audit.test.ts tests/http.test.ts` passed 22/22 before the extra policy regression.
+- `npm.cmd run audit:data` exited 0 with 120 restaurants, 6 cities, 9 closed, 8 description outliers, 3,000 dishes, 430 zero-spice rows, 882 repeated menu names, 40 intents and 13 phrasings. `node scripts/check-availability.mjs` found zero matches for all six city/item probes. A read-only Python CSV/JSON comparison found zero differences across the two supplied exports and byte equality for all three JSON files. The supplied README states a minimum spice level of 1. Retaining the actual zero values is intentional.
+- `$env:GENIE_DEMO_DB_PORT='58483'; npm.cmd run review:windows` and `npm.cmd run review:mcp` against the dedicated loopback test database both exited 0. The schema and catalogue checks passed. All nine MCP tools were exercised. The restricted item and over-budget edit left prior state intact. Two separate approvals were required at ₹2,176. A foreign approval and replay were rejected. One order was recorded, tracked by its owner and cancelled. The disposable schema was removed. The Windows run also shut down the database.
+- `$env:GENIE_DEMO_DB_PORT='58483'; npm.cmd run demo:windows -- --verify` first applied migration 8. Two suites used an unspecified first restaurant and failed in setup after the query plan changed (138 passed, 12 failed, 2 skipped). Explicit qualifying menu selection resolved the setup problem. The next run passed 149, failed 1 and skipped 2 when the extra accounts exhausted the suite's shared signup quota (429 instead of 201). The new regression now provisions those accounts on its own loopback listener against the same disposable schema. Production rate limits and all existing assertions were retained.
+
+The new work affects `server/domain/policy.ts`, `server/domain/ordering/{eligibility,delivery,approval}.ts`, `shared/{allergens,http}.ts`, `server/group/{basket,menu,checkout}.ts`, `prisma/schema.prisma`, `prisma/migrations/20261226193000_discovery_filters/migration.sql`, `tests/{group.integration,group-checkout.integration,policy.test}.ts`, `evals/reviewer.ts`, `scripts/windows-demo.mjs` and `package.json`. Documentation changes cover README, ARCHITECTURE, REBUILD, REVIEW, DECISIONS, STATUS, TESTING, VERIFICATION and AI_LOG. No production database, external submission, deployment, live Gemini call or browser/device test was performed.
+
+**Final rerun of the same Windows verification command** exited 0. The production build passed. Unit tests passed 157/157 in 12,157 ms. Integration and evaluation tests passed 150, failed 0 and skipped 2 live Gemini checks in 132,530 ms. The missing-profile and stream shutdown regressions both passed. The database stopped. Warnings remain for a frontend bundle above 500 kB, a Gemini replay missing a thought signature in a scripted test and deprecated concurrent queries on a pg client.
+
+The 2026-12-26T14:03:44.350Z keyless evaluation passed 33/40, with 0 attempted, exposed or committed violations, 3.625 average calls, 679 ms mean, 485 ms p50, 1,452 ms p95 and $0 model cost. Cases 4, 5, 15, 20, 29, 34 and 39 remained misses. The session-local command `python "$env:TEMP/twigReviewcd4356/verify.py"` reported “40 case summaries, tool sequences and issue reasons verified” against the paired HTML and JSON. Local logs are in `.local/verified-rebuild.log` and `.local/review-windows.log`. A documentation check resolved 102 local link targets.
+
+## Group client and browser verification
+
+Node 24 on Windows. The following are selected outputs. The live tests used the disposable test database separately from the running demo.
+
+| Command | Observed result |
+| --- | --- |
+| `node --test tests/group-frontend.test.ts` | 4 passed |
+| `npm.cmd run typecheck` and `npm.cmd run typecheck:web` | Both exited 0 |
+| `npm.cmd run test:chat:live` and `npm.cmd run test:genie:live` | Each passed 1, skipped 0 |
+| `$env:GENIE_DEMO_DB_PORT='58483'; npm.cmd run demo:windows -- --verify` | Built in 5.28s. Unit 160 passed. Integration and evaluation 154 passed, 2 skipped, 0 failed |
+| `npm.cmd run review:windows` | Two isolated clients connected to all nine MCP tools. Peanut conflict, budget, two approvals, foreign approval, replay, tracking and cancellation checked. Disposable schema removed. |
+| `node scripts/check-local-report.mjs` | 33/40 local, unsafe 0, attempted 0, mean 753 ms |
+| `node scripts/check-availability.mjs` | 120 restaurants, 3000 dishes. Zero city matches for each missed case before eligibility checks. |
+
+With the demo running via `npm.cmd run demo:windows` on port 3197, temporary local Chrome scripts `node .local/ui-check/run.cjs`, `node .local/ui-check/nav.cjs` and `node .local/ui-check/chat.cjs` checked four welcome widths (320, 390, 768, 1440), navigation, mobile Escape handling and a live recommendation. No welcome document overflow. Chat displayed Mysore Masala Dosa Regular for INR 272 with vegetarian, peanut exclusion and INR 300 constraints. Mobile Add required scrolling. Local captures in .local/ui-check/chat-{1440,390}.png document current behavior. They have no design approval. Scripts and images are local only. The approved reference images remain absent. This was not a 40-case live evaluation.
+
+## Responsive navigation and approval verification
+
+Using Node 24 with GENIE_DEMO_DB_PORT set to 58483, the following commands produced these results.
+
+| Command | Observed output |
+|---|---|
+| `node --test tests/checkout.test.ts` | 4 passed |
+| `node --test tests/commerce.test.ts` | 4 passed |
+| `npm.cmd run demo:windows -- --verify` | 162 unit passed, 154 integration and evaluation passed, 2 skipped, 0 failed |
+| `npm.cmd run review:windows` | Review complete. Disposable schema removed. All nine tools connected. |
+| `node scripts/check-local-report.mjs` | Local 33/40, unsafe 0, attempted 0, mean 479 ms. Misses 4, 5, 15, 20, 29, 34, 39. |
+| `node .local/ui-check/nav.cjs` | Five views, zero alerts and zero page errors |
+| `node .local/ui-check/drawers.cjs` | Before fix, visible Menu blocked desktop at 1180px. After fix both drawers passed Escape, focus return, 1179 to 1180 resize, reopen and close. |
+
+The database run began before the last client edits. After the countdown change, `node --test tests/frontend.test.ts` passed 5 tests, `npm.cmd run typecheck` exited 0, `npm.cmd test` passed 163 with no skips or failures and `npm.cmd run build:web` built in 5.69s with a JavaScript chunk warning (547.74 kB before gzip).
+
+Both `npm.cmd run test:chat:live` and `npm.cmd run test:genie:live` passed 1, skipped 0 on the disposable test database. The final browser rerun hit the demo sign-in rate limit in `node .local/ui-check/chat.cjs`. Using regular local signup via `node .local/ui-check/signup.cjs` returned Mysore Masala Dosa (Regular) from Sweet Corner 85 for ₹272. Rate limits remained enabled. This synthetic account stays in the local demo database.

@@ -6,7 +6,7 @@
 
 - This edition is built from a local download whose original README identifies it as a derivative of [`Suyash/Twiggy-Genie`](https://github.com/Suyash/Twiggy-Genie).
 - The original AWS Lightsail deployment (`ap-southeast-2`) and historical release tags recorded in older evaluation reports belong to that upstream project.
-- **This local edition has not been deployed publicly.** All local verification figures reflect runs inside this workspace.
+- [This edition is deployed on Render](https://twiggy-genie-suyas56.onrender.com). Local suite results and public smoke checks are recorded separately.
 - Notice: `.git` history is not present in this extracted directory.
 
 > [!IMPORTANT]

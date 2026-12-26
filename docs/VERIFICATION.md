@@ -184,3 +184,20 @@ Using Node 24 with GENIE_DEMO_DB_PORT set to 58483, the following commands produ
 The database run began before the last client edits. After the countdown change, `node --test tests/frontend.test.ts` passed 5 tests, `npm.cmd run typecheck` exited 0, `npm.cmd test` passed 163 with no skips or failures and `npm.cmd run build:web` built in 5.69s with a JavaScript chunk warning (547.74 kB before gzip).
 
 Both `npm.cmd run test:chat:live` and `npm.cmd run test:genie:live` passed 1, skipped 0 on the disposable test database. The final browser rerun hit the demo sign-in rate limit in `node .local/ui-check/chat.cjs`. Using regular local signup via `node .local/ui-check/signup.cjs` returned Mysore Masala Dosa (Regular) from Sweet Corner 85 for ₹272. Rate limits remained enabled. This synthetic account stays in the local demo database.
+
+## GitHub checkout verification
+
+With GENIE_DEMO_DB_PORT set to 58483, `npm.cmd run demo:windows -- --verify` built in 6.74s. All 163 unit tests passed. Database and evaluation tests passed 154, failed 0 and skipped 2. Local evaluation passed 33/40, unsafe 0 and mean 416 ms. `npm.cmd run review:windows` verified nine tools and two isolated accounts and removed the disposable schema. With the disposable TEST_DATABASE_URL, `npm.cmd run test:chat:live` and `npm.cmd run test:genie:live` each passed 1 and skipped 0.
+
+A fresh `git clone --depth 1 https://github.com/Suyas56/Twiggy-Genie.git .local/release-proof` at dd8bf7d preserved all eight SQL files byte for byte. The comparison checked original files, Git blobs and Windows checkout bytes. The local Docker engine was unavailable. Public hosting has not been verified.
+
+## Render with Neon
+
+The service at [Twiggy Genie](https://twiggy-genie-suyas56.onrender.com) runs revision dd8bf7d on Render Free with a separate Neon Free project in Singapore. The app uses a pooled connection. Migration commands used the direct connection. No dataset or runtime credentials are required in Git.
+
+- `node node_modules/prisma/build/index.js migrate deploy` applied eight migrations. `node scripts/seed.ts` and `node scripts/seed.ts --verify` both reported 120 restaurants and 3000 dishes.
+- Public GET requests to /, /live and /health returned 200. The local release probes `node .local/live-mcp.mjs` and `node .local/live-checkout.mjs` used the official SDK. All nine tools ran. The first preview required one approval for INR 272. A separate simulated INR 2176 order required two approvals. Another identity could not track it. Cancellation returned CANCELLED.
+- `node .local/ui-check/live-chat.cjs`, `node .local/ui-check/live-nav.cjs` and `node .local/ui-check/live-drawers.cjs` exercised demo login, a Sweet Corner 85 dosa recommendation at INR 272, 1440 and 390 pixel views, navigation and mobile dialogs. Zero navigation page errors. These scripts are private release probes. The public service was not used as the integration test database.
+- `npm.cmd run demo:windows -- --verify` built in 19.05s. 163 unit tests passed. 154 integration and evaluation tests passed, 2 skipped. Local evaluation 33/40, unsafe 0, mean 440 ms. `npm.cmd run review:windows` completed the isolated nine-tool walkthrough.
+- The initial clean clone lacked the private dataset. Two test files failed to load. After supplying the authorized JSON files in the ignored directory, `node --test tests/*.test.ts` passed 163 with no skips.
+- The two opt-in checks ran separately on disposable local PostgreSQL. `npm.cmd run test:chat:live` and `npm.cmd run test:genie:live` each passed 1, failed 0 and skipped 0.

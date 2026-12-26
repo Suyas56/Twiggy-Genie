@@ -52,3 +52,11 @@ Codex changed web/src/api/group-client.ts and group-stream.ts with regression co
 ## Responsive navigation and checkout
 
 Codex compared web/src and tests against the pinned snapshot, reviewed the paths recorded in REBUILD.md and generated SOURCE_REVIEW.md. Reworked drawer lifecycle, chat approval selection and expiry, rebuilt checkout and commerce unit cases and extended frontend timing coverage. Local Chrome automation reproduced the stuck desktop dialog before the fix. No attribution or migration changes. Full manual review remains open.
+
+## Publication of the review copy
+
+Suyash confirmed publication rights and accepted attribution. Codex assembled a separate allowlisted submission tree with no raw dataset or local environment file. The public history starts with 28 labeled topical imports in four pushes. These record packaging of an existing archive. A fresh Windows clone revealed newline conversion in migration files, leading to a separate Git attributes fix. No SQL was rewritten. Hosting and competition eligibility remain separate from GitHub publication.
+
+## Hosted release
+
+Codex checked the free plan, applied Prisma migrations and verified the catalogue on Neon. An initial Neon project disappeared from the account listing after seeding. A dedicated replacement was provisioned and verified. Render uses the replacement. The separate Render database was left unused. Public browser and MCP checks used synthetic accounts. The deployed runtime revision is dd8bf7d. See VERIFICATION.md.

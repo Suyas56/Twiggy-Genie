@@ -44,11 +44,11 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [web/src/components/ui/Mascot.tsx](../web/src/components/ui/Mascot.tsx) | 5 | Different or absent | Read |
 | [web/src/main.tsx](../web/src/main.tsx) | 15 | Different or absent | Read |
 | [web/src/styles/components.css](../web/src/styles/components.css) | 2604 | Different or absent | Pending |
-| [web/src/styles/global.css](../web/src/styles/global.css) | 111 | Equal | Pending |
-| [web/src/styles/group.css](../web/src/styles/group.css) | 253 | Equal | Pending |
+| [web/src/styles/global.css](../web/src/styles/global.css) | 111 | Equal | Read |
+| [web/src/styles/group.css](../web/src/styles/group.css) | 253 | Equal | Read |
 | [web/src/styles/layout.css](../web/src/styles/layout.css) | 430 | Equal | Pending |
 | [web/src/styles/supper.css](../web/src/styles/supper.css) | 206 | Different or absent | Pending |
-| [web/src/styles/tokens.css](../web/src/styles/tokens.css) | 64 | Equal | Pending |
+| [web/src/styles/tokens.css](../web/src/styles/tokens.css) | 64 | Equal | Read |
 | [web/src/types/contracts.ts](../web/src/types/contracts.ts) | 125 | Equal | Read |
 | [web/src/utils/format.ts](../web/src/utils/format.ts) | 91 | Equal | Read |
 | [web/src/utils/group-invite.ts](../web/src/utils/group-invite.ts) | 23 | Equal | Read |

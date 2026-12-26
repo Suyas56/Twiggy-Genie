@@ -1,6 +1,6 @@
 # Deployment Guide (Portable Single-Origin Node.js 24)
 
-> **Owner / Maintainer:** Suyash | **Status:** Local edition only — **no public deployment exists for this edition yet.**  
+> **Owner / Maintainer:** Suyash | **Status:** [Live Render service](https://twiggy-genie-suyas56.onrender.com) with Neon PostgreSQL in Singapore. Both services use free plans. Automatic deploys are off.  
 > Earlier upstream AWS Lightsail (`ap-southeast-2`) deployment history belongs to `Suyash/Twiggy-Genie`. See [PROVENANCE.md](PROVENANCE.md) and [VERIFICATION.md](VERIFICATION.md).
 
 Twiggy Genie runs as a **single-instance, single-origin Node.js 24 + Express 5 service** behind HTTPS TLS termination, serving the compiled React/Vite SPA (`web/dist`), REST API (`/api/*`), Genie chat SSE, personal/group order SSE, Streamable HTTP MCP (`/mcp`), `/live`, and `/health`.

@@ -55,3 +55,7 @@ A private local checkpoint was made before moving the policy modules, after the 
 [The source inventory](SOURCE_REVIEW.md) records reads separately from file equality. The latest comparison found 32 of 52 files under web/src and 16 of 29 under tests equal at the same path. A changed file can retain substantial overlap. There are 35 pending full manual reads. No claim of independent origin is made.
 
 Reviewed useVoiceControls, types/contracts, ActiveChatView and PreviewCard. Reworked MobileDrawer to release the modal on desktop and restore focus before detaching it. ActiveChatView now derives its inputs from ChatMessageProps and searches backward for the newest approval prompt. PreviewCard uses utils/preview-clock.ts to schedule display changes and reject expired interactions even after a background tab resumes. Server approval checks remain authoritative. Rebuilt checkout and commerce unit tests around a timeline and input limits, and extended frontend tests for expiry.
+
+## Release copy review
+
+The style reads now include global.css, tokens.css and group.css, covering global focus treatment, reduced motion, typography, group layout and compact view breakpoints. The current inventory has 32 outstanding manual reads. The original application files in this release remain subject to the documented overlap. The public Git history records import and subsequent work only.

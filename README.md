@@ -1,10 +1,14 @@
 # Twiggy Genie
 
+[**Open the live demo**](https://twiggy-genie-suyas56.onrender.com) · [Service health](https://twiggy-genie-suyas56.onrender.com/health)
+
+Select **Try Genie — Demo account**. Ask for a vegetarian Mysore Masala Dosa under ₹300 without peanuts. The free service may take a minute to start after inactivity. All orders are simulations.
+
 This repository imports an existing workspace in topical batches for review. Import commits do not reconstruct the original development timeline. See the [source comparison](docs/SOURCE_REVIEW.md), [attribution](docs/PROVENANCE.md) and [AI usage log](docs/AI_LOG.md).
 
 Order simulated meals across six Indian cities from any MCP-compatible AI assistant or from Genie's streaming web app. Compare dishes, edit a personal or collaborative group basket, split the bill, review allergens and delivery ETA, approve orders explicitly, and watch simulated delivery updates live. **No real payments or deliveries occur.**
 
-> **Owner / Maintainer:** Suyash · **Status:** Local edition verified (public deployment pending).  
+> **Owner / Maintainer:** Suyash · **Status:** Public demo verified on Render with Neon PostgreSQL.  
 > **Attribution:** Derived from a local copy whose original README credits [`Suyash/Twiggy-Genie`](https://github.com/Suyash/Twiggy-Genie). See [PROVENANCE.md](docs/PROVENANCE.md) before public submission.
 
 ![Twiggy Genie desktop workspace](docs/edition-desktop.png)
@@ -136,4 +140,4 @@ node scripts/check-mcp.mjs
 | G3 Live order tracking | Complete | Authenticated SSE (`GET /api/orders/:id/events`) + graceful shutdown drain |
 | B1–B4 Bonuses | Complete (local) | Voice (`en-IN`/`hi-IN`), Hindi/Hinglish/Devanagari, multi-account group ordering, time + opt-in weather |
 | Extra UX | Complete | Integer-rupee bill split, Explore page sorting, Windows one-click demo |
-| Public hosting / live URL | Pending | Local edition ready to deploy via `Dockerfile`; verify rules & secrets first |
+| Public hosting / live URL | Live | [Render demo](https://twiggy-genie-suyas56.onrender.com) with Neon PostgreSQL |

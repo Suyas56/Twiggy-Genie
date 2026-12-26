@@ -25,12 +25,14 @@ export function GroupCreateForm({ onCreated, onCancel, onAuthExpired }: GroupCre
   useEffect(() => {
     const ctrl = new AbortController();
     setLoading(true);
+    setError(null);
     exploreApi
       .searchRestaurants({ query: query.trim() || undefined, limit: 20, page: 1 }, ctrl.signal)
       .then((res) => {
         if (ctrl.signal.aborted) return;
         setRestaurants(res.restaurants);
-        if (!selectedId && res.restaurants[0]) setSelectedId(res.restaurants[0].id);
+        setSelectedId(previous => res.restaurants.some(r => r.id === previous)
+          ? previous : res.restaurants[0]?.id ?? '');
       })
       .catch((err) => {
         if (ctrl.signal.aborted) return;
@@ -38,18 +40,22 @@ export function GroupCreateForm({ onCreated, onCancel, onAuthExpired }: GroupCre
           onAuthExpired();
           return;
         }
+        setRestaurants([]);
+        setSelectedId('');
         setError('Could not load open restaurants.');
       })
       .finally(() => {
         if (!ctrl.signal.aborted) setLoading(false);
       });
     return () => ctrl.abort();
-  }, [onAuthExpired, query]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [onAuthExpired, query]);
+
+  const selectedRestaurant = loading ? undefined : restaurants.find(r => r.id === selectedId);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
-    if (!selectedId) {
+    if (!selectedRestaurant) {
       setError('Select an open restaurant first.');
       return;
     }
@@ -61,12 +67,16 @@ export function GroupCreateForm({ onCreated, onCancel, onAuthExpired }: GroupCre
         return;
       }
       budget = Number(rawBudget);
+      if (budget > 2_147_483_647) {
+        setError('Group budget cannot exceed ₹2,147,483,647.');
+        return;
+      }
     }
     setSubmitting(true);
     setError(null);
     try {
       const created = await groupApi.create({
-        restaurant_id: selectedId,
+        restaurant_id: selectedRestaurant.id,
         name: name.trim() || undefined,
         budget,
       });
@@ -116,7 +126,11 @@ export function GroupCreateForm({ onCreated, onCancel, onAuthExpired }: GroupCre
             label="Filter open restaurants"
             placeholder="Search by restaurant or dish…"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            disabled={submitting}
+            onChange={event => {
+              setLoading(true);
+              setQuery(event.target.value);
+            }}
           />
           {loading ? (
             <div className="skeleton" style={{ height: '64px' }} />
@@ -163,7 +177,7 @@ export function GroupCreateForm({ onCreated, onCancel, onAuthExpired }: GroupCre
         )}
 
         <div className="group-actions">
-          <Button type="submit" variant="primary" disabled={submitting || !selectedId}>
+          <Button type="submit" variant="primary" disabled={submitting || !selectedRestaurant}>
             {submitting ? 'Creating…' : 'Create group'}
           </Button>
           <Button type="button" variant="secondary" disabled={submitting} onClick={onCancel}>

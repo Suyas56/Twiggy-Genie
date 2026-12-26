@@ -20,10 +20,10 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [web/src/components/chat/ConstraintsStrip.tsx](../web/src/components/chat/ConstraintsStrip.tsx) | 126 | Equal | Read |
 | [web/src/components/chat/DishSuggestionCard.tsx](../web/src/components/chat/DishSuggestionCard.tsx) | 48 | Different or absent | Read |
 | [web/src/components/chat/PreviewCard.tsx](../web/src/components/chat/PreviewCard.tsx) | 163 | Different or absent | Read |
-| [web/src/components/chat/ToolTrace.tsx](../web/src/components/chat/ToolTrace.tsx) | 229 | Equal | Pending |
-| [web/src/components/chat/WelcomeView.tsx](../web/src/components/chat/WelcomeView.tsx) | 161 | Different or absent | Pending |
+| [web/src/components/chat/ToolTrace.tsx](../web/src/components/chat/ToolTrace.tsx) | 72 | Different or absent | Read |
+| [web/src/components/chat/WelcomeView.tsx](../web/src/components/chat/WelcomeView.tsx) | 161 | Different or absent | Read |
 | [web/src/components/explore/ExploreView.tsx](../web/src/components/explore/ExploreView.tsx) | 456 | Different or absent | Pending |
-| [web/src/components/groups/GroupCreateForm.tsx](../web/src/components/groups/GroupCreateForm.tsx) | 176 | Equal | Pending |
+| [web/src/components/groups/GroupCreateForm.tsx](../web/src/components/groups/GroupCreateForm.tsx) | 190 | Different or absent | Read |
 | [web/src/components/groups/GroupJoinCard.tsx](../web/src/components/groups/GroupJoinCard.tsx) | 48 | Equal | Read |
 | [web/src/components/groups/GroupOrdersView.tsx](../web/src/components/groups/GroupOrdersView.tsx) | 298 | Equal | Read |
 | [web/src/components/groups/GroupWorkspace.tsx](../web/src/components/groups/GroupWorkspace.tsx) | 856 | Equal | Pending |
@@ -50,12 +50,14 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [web/src/styles/supper.css](../web/src/styles/supper.css) | 206 | Different or absent | Pending |
 | [web/src/styles/tokens.css](../web/src/styles/tokens.css) | 64 | Equal | Read |
 | [web/src/types/contracts.ts](../web/src/types/contracts.ts) | 125 | Equal | Read |
+| [web/src/utils/activity.ts](../web/src/utils/activity.ts) | 56 | Different or absent | Read |
 | [web/src/utils/format.ts](../web/src/utils/format.ts) | 91 | Equal | Read |
 | [web/src/utils/group-invite.ts](../web/src/utils/group-invite.ts) | 23 | Equal | Read |
 | [web/src/utils/preview-clock.ts](../web/src/utils/preview-clock.ts) | 9 | Different or absent | Read |
 | [web/src/utils/split.ts](../web/src/utils/split.ts) | 7 | Different or absent | Read |
 | [web/src/voice/speech.ts](../web/src/voice/speech.ts) | 1056 | Equal | Pending |
 | [web/src/voice/useVoiceControls.ts](../web/src/voice/useVoiceControls.ts) | 162 | Equal | Read |
+| [tests/activity.test.ts](../tests/activity.test.ts) | 35 | Different or absent | Read |
 | [tests/chat.integration.ts](../tests/chat.integration.ts) | 1060 | Different or absent | Pending |
 | [tests/checkout.test.ts](../tests/checkout.test.ts) | 50 | Different or absent | Read |
 | [tests/commerce.test.ts](../tests/commerce.test.ts) | 63 | Different or absent | Read |

@@ -59,3 +59,7 @@ Reviewed useVoiceControls, types/contracts, ActiveChatView and PreviewCard. Rewo
 ## Release copy review
 
 The style reads now include global.css, tokens.css and group.css, covering global focus treatment, reduced motion, typography, group layout and compact view breakpoints. The current inventory has 32 outstanding manual reads. The original application files in this release remain subject to the documented overlap. The public Git history records import and subsequent work only.
+
+## Activity and group search
+
+Read ToolTrace, WelcomeView and GroupCreateForm in full. Rebuilt the trace as a per-turn activity list with outcome-specific labels. Replayed events with the same call ID merge while historical events without IDs remain independent. In the group form a missing restaurant selection now blocks submission, including after a failed or empty search. Only the current results can supply the restaurant ID. The welcome screen checks observation age for its weather badge. Its contextual prompts depend on refreshed server context. See SOURCE_REVIEW.md for the outstanding manual reads.

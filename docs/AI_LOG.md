@@ -60,3 +60,7 @@ Suyash confirmed publication rights and accepted attribution. Codex assembled a 
 ## Hosted release
 
 Codex checked the free plan, applied Prisma migrations and verified the catalogue on Neon. An initial Neon project disappeared from the account listing after seeding. A dedicated replacement was provisioned and verified. Render uses the replacement. The separate Render database was left unused. Public browser and MCP checks used synthetic accounts. The deployed runtime revision is dd8bf7d. See VERIFICATION.md.
+
+## Reviewer walkthrough update
+
+Codex revised the README, set the GitHub homepage, added an explicit hosted mode to the two-client MCP preview check and rebuilt the tool activity UI. Added three activity regression tests and enabled automatic unit test discovery. Reproduced a stale group restaurant selection in Chrome and fixed the group form. These changes do not establish independent authorship for shared files.

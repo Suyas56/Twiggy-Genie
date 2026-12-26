@@ -1,9 +1,13 @@
-// Run after starting the local demo. Only synthetic evaluation identities are used.
+// Uses two synthetic evaluation clients. No order is placed.
 import assert from 'node:assert/strict';
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
-const origin = 'http://127.0.0.1:3197';
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 1 || args[0] !== '--live')) {
+  throw new Error('Usage: node scripts/check-mcp.mjs [--live]');
+}
+const origin = args.length ? 'https://twiggy-genie-suyas56.onrender.com' : 'http://127.0.0.1:3197';
 const clients = [];
 async function connect() {
   const res = await fetch(origin + '/api/eval/token', {

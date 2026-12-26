@@ -201,3 +201,10 @@ The service at [Twiggy Genie](https://twiggy-genie-suyas56.onrender.com) runs re
 - `npm.cmd run demo:windows -- --verify` built in 19.05s. 163 unit tests passed. 154 integration and evaluation tests passed, 2 skipped. Local evaluation 33/40, unsafe 0, mean 440 ms. `npm.cmd run review:windows` completed the isolated nine-tool walkthrough.
 - The initial clean clone lacked the private dataset. Two test files failed to load. After supplying the authorized JSON files in the ignored directory, `node --test tests/*.test.ts` passed 163 with no skips.
 - The two opt-in checks ran separately on disposable local PostgreSQL. `npm.cmd run test:chat:live` and `npm.cmd run test:genie:live` each passed 1, failed 0 and skipped 0.
+
+## Activity and group form checks
+
+- `node --test tests/activity.test.ts` passed 3. `npm.cmd run typecheck` and `npm.cmd run typecheck:web` passed. The first demo verification ran the older explicit list of 163 unit tests. After changing test discovery, `npm.cmd test` passed 166 with no skips or failures.
+- `npm.cmd run demo:windows -- --verify` on port 58483 passed 154 database and evaluation checks with 2 opt-in skips. The local planner passed 33/40, unsafe 0, mean 491 ms. `npm.cmd run review:windows` exercised all nine tools with two accounts. `node scripts/check-mcp.mjs --live` verified the hosted one-approval preview.
+- Chrome reproduced an enabled Create group button with no results. After the form fix, `npm.cmd run build:web` passed in 4.99s with a 547.08 kB chunk warning. Local probe `node .local/ui-check/group-filter.cjs` verified submission disabled on empty results, selection of Sweet Corner 85 after search, and rejection of an oversized budget. The first activity probe timed out waiting for a recommendation. A repeat of `node .local/ui-check/activity.cjs` returned a ₹272 suggestion and expanded the search result at 1440 and 390 pixels.
+- `npm.cmd run test:chat:live` and `npm.cmd run test:genie:live` each passed 1 and skipped 0 on the separate disposable database.

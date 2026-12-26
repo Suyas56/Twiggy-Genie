@@ -1,0 +1,75 @@
+{
+  "name": "twiggy-genie",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "demo:windows": "node scripts/windows-demo.mjs",
+    "review:windows": "node scripts/windows-demo.mjs --review",
+    "review:mcp": "node --env-file-if-exists=.env.local evals/reviewer.ts",
+    "eval:local": "node --env-file-if-exists=.env.local evals/local.ts",
+    "verify": "npm run build:prod && npm run typecheck && npm test",
+    "verify:db": "node --env-file-if-exists=.env.local --test --test-concurrency=2 tests/*.integration.ts evals/*.test.ts",
+    "test:review": "node --test evals/local-report.test.ts evals/policy-audit.test.ts",
+    "audit:data": "node scripts/audit.ts",
+    "demo": "node scripts/demo.ts",
+    "dev": "node --env-file-if-exists=.env.local --watch server/index.ts",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "build:web": "npm --prefix web run build",
+    "build:prod": "npm run build && npm run build:web",
+    "start": "node --env-file-if-exists=.env.local dist/server/index.js",
+    "typecheck": "tsc --noEmit",
+    "typecheck:web": "npm --prefix web run typecheck",
+    "test": "node --test tests/local.test.ts tests/frontend.test.ts tests/policy.test.ts tests/http.test.ts tests/frontend-serving.test.ts tests/commerce.test.ts tests/checkout.test.ts tests/genie-language.test.ts tests/genie-hinglish.test.ts tests/genie-intent.test.ts tests/genie-provider.test.ts tests/genie-preferences.test.ts tests/order-events.test.ts tests/voice-speech.test.ts tests/group.test.ts tests/group-frontend.test.ts tests/context.test.ts",
+    "test:context": "node --env-file-if-exists=.env.local --test tests/context.integration.ts",
+    "test:group": "node --env-file-if-exists=.env.local --test tests/group.integration.ts",
+    "test:group-basket": "node --env-file-if-exists=.env.local --test tests/group-basket.integration.ts",
+    "test:group-checkout": "node --env-file-if-exists=.env.local --test tests/group-checkout.integration.ts",
+    "test:integration": "node --env-file-if-exists=.env.local --test tests/postgres.integration.ts",
+    "test:order-events": "node --env-file-if-exists=.env.local --test tests/order-events.integration.ts",
+    "test:mcp": "node --env-file-if-exists=.env.local --test tests/mcp.integration.ts",
+    "test:genie": "node --env-file-if-exists=.env.local --test tests/genie.integration.ts",
+    "test:genie:live": "node --env-file-if-exists=.env.local scripts/genie-smoke.ts",
+    "test:chat": "node --env-file-if-exists=.env.local --test tests/chat.integration.ts",
+    "test:chat:live": "node --env-file-if-exists=.env.local scripts/genie-smoke.ts chat",
+    "test:evals": "node --test evals/harness.test.ts",
+    "eval": "node --env-file-if-exists=.env.local evals/run.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:status": "prisma migrate status",
+    "db:seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
+    "db:verify-seed": "node --env-file-if-exists=.env.local scripts/seed.ts --verify"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "4.0.147",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "ai": "7.1.16",
+    "argon2": "0.45.3",
+    "cookie": "1.1.1",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "helmet": "9.0.0",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "prisma": {
+      "mysql2": "3.25.0"
+    },
+    "@prisma/config": {
+      "effect": "3.22.6"
+    }
+  },
+  "devDependencies": {
+    "@neon/config": "1.18.1",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "prisma": "7.10.1",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,54 @@
+# AI Usage Log
+
+## 27 Dec 2026 · Local report verification
+
+Codex resumed after an interrupted Windows verification, restarted verification on loopback and added `scripts/check-local-report.mjs` and reviewer instructions. The checker reads local outputs and compares them with the test definitions. It leaves the scoring rules, dataset and historical reports intact.
+
+## 26 Dec 2026 · Tracking and provider review
+
+Codex inspected the server, persistence, browser request code and selected tests as recorded in [REBUILD.md](REBUILD.md). It reproduced a demo quota race, an order stream opening after logout, an uncancelled weather response and an invented price reaching chat. It added regression cases, introduced a shared subscription lifecycle, corrected the prompt cuisine list and wired the existing discovery checker into chat. The new provider test uses scripted replies and real loopback MCP. No third-party repository code was added. Attribution, migration history, data and old evaluation artifacts are unchanged. The work makes no claim of independent origin or competition clearance.
+
+## 26 Dec 2026 · Ordering and reviewer demonstration
+
+Codex read the existing implementation before making changes. This work is a refactor of an existing project and cannot be described as an independently authored clean-room implementation. The owner reported that the origin and reuse permissions remain uncertain and authorized changes to the schema. Historical attribution, earlier migrations and recorded benchmark evidence remain in place.
+
+The [change ledger](REBUILD.md) records manual coverage, the shared vocabulary, policy module split, group validation fixes, new discovery indexes, deterministic integration setup and an isolated nine-tool exercise. No competing code was imported here. No hashes or commit records were fabricated. Verification results and the initial fixture failures are recorded in [VERIFICATION.md](VERIFICATION.md).
+
+## 26 Dec 2026 · Codex review
+
+Compared the starting source archive with nine pinned public snapshots using exact files and normalized line windows. Existing overlap and contradictory origin evidence are recorded in [SUBMISSION_REVIEW.md](SUBMISSION_REVIEW.md). Earlier statements below describe prior sessions and cannot certify the archive's origin. No student code was imported in this session.
+
+Codex implemented a local chat price and ETA comparison, an offline report and catalogue checks, plus a Windows demo port override after a bind failure. No changes to scoring, mandatory tools, dataset, production dependencies or attribution. See [verification](VERIFICATION.md) for checks. Owner review and reuse clearance remain pending.
+
+> **Owner / Maintainer:** Suyash  
+> Honest record of AI-assisted work documented in this repository. All code and documentation remain subject to human review and verification before submission. See [PROVENANCE.md](PROVENANCE.md) for upstream repository notes.
+
+## Summary of AI-Assisted Work
+
+| Phase / Date | Assistant / Tool | Scope | Human Review & Verification |
+|---|---|---|---|
+| **Backend foundation (P1)** | AI coding assistant (earlier upstream history) | Express 5, Prisma 7, PostgreSQL migrations, Argon2id auth, eval token endpoint, city coordinates, isolated menu read | Verified with unit & disposable PostgreSQL integration tests; dataset kept ignored |
+| **Commerce & Checkout (P2)** | AI coding assistant (earlier upstream history) | Discovery filters, single-restaurant cart, advisory locks, `xmin` snapshot confirmations, `> ₹2,000` 2-stage approval, timestamp lifecycle simulator | Verified against concurrent races, rollback, ABA price edit, and replay cases |
+| **Remote MCP Server (P3)** | AI coding assistant (earlier upstream history) | Official `@modelcontextprotocol/sdk` Streamable HTTP `/mcp`, 8 mandatory tools + supplementary `edit_cart`, Host/Origin hardening | Verified with real MCP SDK client tests & standalone `scripts/check-mcp.mjs` |
+| **Genie Agent & Chat SSE (P4)** | AI coding assistant (earlier upstream history) | Loopback 90s bearer MCP client, Gemini adapter (`gemini-3.5-flash-lite`), consent state machine, POST SSE, durable receipt recovery | Verified with scripted provider tests, live Gemini smoke, and receipt recovery tests |
+| **Frontend & Genie Street UI (P5)** | AI coding assistant + image-generator (earlier upstream history) | React 19 / Vite 6 SPA under `web/`, Genie Street palette/layout, original mascot illustrations (`web/public/assets/PROVENANCE.md`) | Verified responsive viewports (`1440×900`, `768×900`, `390×844`, `320×700`), production bundle, and auth/chat/checkout flows |
+| **Evaluations & Reliability (P6–P8)** | AI coding assistant (earlier upstream history) | Disposable-PG benchmark harness, metering observer, Gemini retry/pacing, course discovery fixes | Live eval evidence preserved under `evals/evidence/` |
+| **Preferences, SSE, Voice, Hinglish, Groups, Context (P9–P14)** | AI coding assistant (earlier upstream history) | Preference memory, live order SSE, Web Speech voice (`en-IN`/`hi-IN`), Hindi/Hinglish/Devanagari parsing, multi-account group ordering, time + opt-in Open-Meteo context | Verified across 29 test files; `WEATHER_ENABLED=false` default |
+| **Hardening & Genie v2 (P15–P23 + v2)** | AI coding assistant (earlier upstream history) | Single-origin serving, `Dockerfile`, compound allergy/budget fixes, policy-gated multi-step tool loop (`genie-v2-agent`) | Live eval `docs/gemini-report.md` (**32/40**, 0 violations) + `docs/case-27-retry.md` (**Pass**) |
+| **Local Edition Additions** | AI coding assistant | Bounded keyless local planner (`server/genie/local.ts`), Windows embedded-PG demo launcher (`scripts/windows-demo.mjs`, `Start-Genie.cmd`), display-only integer bill split (`web/src/utils/split.ts`, `BasketDetails.tsx`), Explore page sorting, `scripts/check-mcp.mjs`, `evals/local.ts` | Verified in saved logs: **155/155** unit, **144/144** integration (2 live skips), **2/2** live Gemini smoke, **33/40** local eval (`$0`, 0 violations) |
+| **26 Dec 2026 — Full Audit & Doc Rewrite** | Antigravity (Gemini Helium, High) | Audited all 33 `.md` files, inspected 8 reference GitHub repos (zero code copied), checked links/static security, created `docs/PROVENANCE.md` & `docs/COMPETITOR_ANALYSIS.md`, filled empty `AI_LOG.md` & `VERIFICATION.md`, rewrote project markdown docs cleanly | **Honest limitation:** No `node_modules/` installed and Node `v22.18.0` on host (project targets Node 24); no new tests or live Gemini runs executed during this doc-rewrite turn |
+
+## Rules Followed for AI Usage
+
+- No API keys, passwords, bearer tokens, or private dataset contents pasted into public docs or source code.
+- No fake tests, fabricated eval scores, or silent fallback mock data.
+- Competitor repository inspection was strictly architectural/comparative — zero code copied.
+- Suyash must review and be able to explain every submitted module, security invariant, and eval result before any competition submission.
+
+## Group request isolation and live demo
+
+Codex changed web/src/api/group-client.ts and group-stream.ts with regression coverage in tests/group-frontend.test.ts. Removed shared pending list requests, bounded event records to 131072 UTF-16 code units and checked cancellation during dispatch. Used running screens at the owner's request because approved mockups were absent. Configured Gemini in ignored .env.local. Rotate the chat-exposed credential. See VERIFICATION.md for results and REBUILD.md for incomplete source review. No authorship determination.
+
+## Responsive navigation and checkout
+
+Codex compared web/src and tests against the pinned snapshot, reviewed the paths recorded in REBUILD.md and generated SOURCE_REVIEW.md. Reworked drawer lifecycle, chat approval selection and expiry, rebuilt checkout and commerce unit cases and extended frontend timing coverage. Local Chrome automation reproduced the stuck desktop dialog before the fix. No attribution or migration changes. Full manual review remains open.

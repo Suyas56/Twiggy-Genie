@@ -62,7 +62,13 @@ before(async () => {
   await seedCatalogue(db, await loadCatalogue());
 
   // Find an open restaurant that has veg clean, nonveg, peanut, and non-jain veg dishes.
-  const openRests = await db.restaurant.findMany({ where: { is_open: true }, include: { dishes: true } });
+  // The host is in Bengaluru. Keep the Mumbai participant genuinely cross-city
+  // regardless of the query plan or catalogue insertion order.
+  const openRests = await db.restaurant.findMany({
+    where: { city: 'Bengaluru', is_open: true },
+    orderBy: { id: 'asc' },
+    include: { dishes: { orderBy: { id: 'asc' } } }
+  });
   const chosen = openRests.find(r =>
     r.dishes.some(d => d.veg_type === 'veg' && d.allergens.length === 0 && d.jain_friendly && d.price >= 50) &&
     r.dishes.some(d => d.veg_type === 'nonveg' && d.allergens.length === 0) &&
@@ -80,7 +86,7 @@ before(async () => {
   peanutDish = { id: pn.id, price: pn.price };
   nonJainVegDish = { id: nj.id, price: nj.price };
 
-  const otherDish = await db.dish.findFirst({ where: { restaurant_id: { not: restaurantId } } });
+  const otherDish = await db.dish.findFirst({ orderBy: { id: 'asc' }, where: { restaurant_id: { not: restaurantId } } });
   assert(otherDish);
   otherRestaurantDishId = otherDish.id;
 

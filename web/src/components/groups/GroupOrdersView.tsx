@@ -123,6 +123,7 @@ export function GroupOrdersView({
   if (mode === 'workspace' && activeGroupId) {
     return (
       <GroupWorkspace
+        key={`${currentUserId}:${activeGroupId}`}
         groupId={activeGroupId}
         currentUserId={currentUserId}
         onBack={() => {

@@ -507,6 +507,26 @@ test('high-value two-stage checkout (> ₹2,000), stale ABA invalidation and agg
   }
 });
 
+// HTTP chunks can split a frame or combine it with a heartbeat.
+function readEvents(reader: ReadableStreamDefaultReader<Uint8Array>) {
+  const decoder = new TextDecoder();
+  let buffer = '';
+  return async (expected: string) => {
+    for (;;) {
+      const boundary = /\r?\n\r?\n/.exec(buffer);
+      if (boundary) {
+        const frame = buffer.slice(0, boundary.index);
+        buffer = buffer.slice(boundary.index + boundary[0].length);
+        if (frame.includes(expected)) return frame;
+        continue;
+      }
+      const piece = await reader.read();
+      assert.ok(!piece.done, 'stream ended before ' + expected);
+      buffer += decoder.decode(piece.value, { stream: true });
+    }
+  };
+}
+
 test('authenticated group SSE streams snapshot, updates, revocation on removal and capacity limit', async () => {
   const host = await createAccount('sseHost');
   const friend = await createAccount('sseFriend');
@@ -526,27 +546,36 @@ test('authenticated group SSE streams snapshot, updates, revocation on removal a
   const ctrl = new AbortController();
   const sseRes = await fetch(listener.url + `/api/groups/${group.id}/events`, {
     headers: { Cookie: friend.cookie },
-    signal: ctrl.signal
+    signal: AbortSignal.any([ctrl.signal, AbortSignal.timeout(12000)])
   });
   assert.equal(sseRes.status, 200);
   assert(sseRes.headers.get('content-type')?.includes('text/event-stream'));
 
   const reader = sseRes.body!.getReader();
-  const decoder = new TextDecoder();
-  const first = await reader.read();
-  const firstText = decoder.decode(first.value);
-  assert(firstText.includes('event: snapshot'));
+  const next = readEvents(reader);
+  const firstText = await next('event: snapshot');
   assert(!firstText.includes(token));
   assert(!firstText.includes('42 Secret Host Rd'));
+
+  const subscribe = () => fetch(listener.url + '/api/groups/' + group.id + '/events', {
+    headers: { Cookie: friend.cookie }, signal: AbortSignal.timeout(8000)
+  });
+  const additional = await subscribe();
+  try {
+    assert.equal(additional.status, 200);
+    const overflow = await subscribe();
+    assert.equal(overflow.status, 429);
+    assert.equal((await overflow.json()).error.code, 'RATE_LIMITED');
+  } finally {
+    await additional.body?.cancel();
+  }
 
   // Host adds item -> SSE pushes updated frame
   assert.equal((await fetch(listener.url + `/api/groups/${group.id}/basket/items`, {
     method: 'POST', headers: host.headers, body: JSON.stringify({ dish_id: vegDish.id, quantity: 1 })
   })).status, 200);
 
-  const second = await reader.read();
-  const secondText = decoder.decode(second.value);
-  assert(secondText.includes('event: updated'));
+  await next('event: updated');
 
   // Remove friend -> SSE terminates safely
   assert.equal((await fetch(listener.url + `/api/groups/${group.id}/members/${friend.id}/remove`, {
@@ -585,19 +614,17 @@ test('P13-R regression: group SSE reflects live order_status progression and per
 
   const ctrl = new AbortController();
   const sseRes = await fetch(listener.url + `/api/groups/${group.id}/events`, {
-    headers: { Cookie: friend.cookie }, signal: ctrl.signal
+    headers: { Cookie: friend.cookie }, signal: AbortSignal.any([ctrl.signal, AbortSignal.timeout(12000)])
   });
   const reader = sseRes.body!.getReader();
-  const decoder = new TextDecoder();
-  const snap = decoder.decode((await reader.read()).value);
-  assert(snap.includes('"order_status":"PLACED"'));
+  const next = readEvents(reader);
+  await next('"order_status":"PLACED"');
 
   // Advance simulated clock past accepted_due_at (2s) -> SSE reports ACCEPTED without manual poll
   const orig = clockMs;
   clockMs += 3000;
   try {
-    const upd = decoder.decode((await reader.read()).value);
-    assert(upd.includes('"order_status":"ACCEPTED"'));
+    await next('"order_status":"ACCEPTED"');
   } finally {
     clockMs = orig;
   }
@@ -606,6 +633,7 @@ test('P13-R regression: group SSE reflects live order_status progression and per
   assert.equal((await fetch(listener.url + `/api/orders/${order.id}/cancel`, {
     method: 'POST', headers: host.headers
   })).status, 200);
+  await next('"order_status":"CANCELLED"');
   const gOrder = await (await fetch(listener.url + `/api/groups/${group.id}/order`, {
     headers: { Cookie: friend.cookie }
   })).json() as GroupOrderSnapshot;

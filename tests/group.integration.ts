@@ -186,7 +186,7 @@ test('group creation, limits, closed/invalid restaurant, auth and CSRF checks', 
   assert.equal(replacement.status, 201);
 });
 
-test('invitation security, digest-only storage, rotation, revocation and privacy', async () => {
+test('invitation security, digest-only storage, rotation, concurrent revocation and privacy', async () => {
   const host = await createAccount('invhost');
   const friend = await createAccount('invfriend');
   const stranger = await createAccount('stranger');
@@ -295,6 +295,31 @@ test('invitation security, digest-only storage, rotation, revocation and privacy
     method: 'POST', headers: stranger.headers, body: JSON.stringify({ token: inv2.token })
   });
   assert.equal(joinRevoked.status, 404);
+
+  // Revocation prevents new joins. A membership committed first survives.
+  const racing = await fetch(listener.url + '/api/groups', {
+    method: 'POST', headers: host.headers, body: JSON.stringify({ restaurant_id: openRestaurantId })
+  });
+  assert.equal(racing.status, 201);
+  const room = await racing.json() as GroupSnapshot;
+  const roomUrl = listener.url + '/api/groups/' + room.id;
+  const issuance = await fetch(roomUrl + '/invitations', { method: 'POST', headers: host.headers, body: '{}' });
+  assert.equal(issuance.status, 201);
+  const invitation = await issuance.json() as GroupInvitationIssued;
+  const accept = (headers: typeof friend.headers) => fetch(listener.url + '/api/groups/join', {
+    method: 'POST', headers, body: JSON.stringify({ token: invitation.token })
+  });
+  const [revoke, concurrent] = await Promise.all([
+    fetch(roomUrl + '/invitations/revoke', { method: 'POST', headers: host.headers, body: '{}' }),
+    accept(friend.headers)
+  ]);
+  assert.equal(revoke.status, 200);
+  assert.ok([200, 404].includes(concurrent.status));
+  assert.equal((await accept(stranger.headers)).status, 404);
+  const roster = await fetch(roomUrl, { headers: host.headers });
+  assert.equal(roster.status, 200);
+  const members = (await roster.json() as GroupSnapshot).members.map(member => member.user_id);
+  assert.deepEqual(members.sort(), (concurrent.ok ? [host.id, friend.id] : [host.id]).sort());
 });
 
 test('leave, rejoin, removal blocks rejoin, and concurrent join capacity', async () => {
@@ -350,7 +375,7 @@ test('leave, rejoin, removal blocks rejoin, and concurrent join capacity', async
   assert.equal(finalSnap.member_count, 10);
 });
 
-test('expiry, cancellation vs join race, revocation vs join race, and personal cart isolation', async () => {
+test('expiry, cancellation vs join race, and personal cart isolation', async () => {
   const host = await createAccount('raceHost');
   const friend = await createAccount('raceFriend');
 

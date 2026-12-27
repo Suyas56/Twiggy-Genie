@@ -71,6 +71,7 @@ export function GroupWorkspace({ groupId, currentUserId, onBack, onAuthExpired }
   activeGroupRef.current = groupId;
   const busyRef = useRef(false);
   const refreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const refreshRequest = useRef<AbortController | null>(null);
   const streamRef = useRef<GroupStreamManager | null>(null);
 
   const clearPendingCheckout = useCallback(() => {
@@ -79,28 +80,40 @@ export function GroupWorkspace({ groupId, currentUserId, onBack, onAuthExpired }
     setUncertainCheckout(false);
   }, []);
 
+  // A second tab or participant can change the basket while a review is open.
+  // Never let a stale read or stale approval supersede the newer revision.
+  useEffect(() => {
+    if (!preview || uncertainCheckout || !basket || basket.revision <= preview.group_revision) return;
+    clearPendingCheckout();
+    setBanner({ tone: 'warn', message: 'The group basket changed. Review the new total before approving.' });
+  }, [basket, preview, uncertainCheckout, clearPendingCheckout]);
+
   const refreshAll = useCallback(async (showSpinner = false) => {
+    refreshRequest.current?.abort();
+    const request = new AbortController();
+    refreshRequest.current = request;
+    const { signal } = request;
     const targetId = groupId;
     if (showSpinner) setLoading(true);
     try {
       const [g, b, m] = await Promise.all([
-        groupApi.get(targetId),
-        groupApi.getBasket(targetId),
-        groupApi.getMenu(targetId),
+        groupApi.get(targetId, signal),
+        groupApi.getBasket(targetId, signal),
+        groupApi.getMenu(targetId, signal),
       ]);
-      if (!mountedRef.current || activeGroupRef.current !== targetId) return;
+      if (signal.aborted || !mountedRef.current || activeGroupRef.current !== targetId) return;
       setGroup(g);
       setBasket(b);
       setMenu(m.dishes);
       if (g.status === 'PLACED') {
         try {
-          const placedOrder = await groupApi.getOrder(targetId);
-          if (mountedRef.current && activeGroupRef.current === targetId) setOrder(placedOrder);
+          const placedOrder = await groupApi.getOrder(targetId, signal);
+          if (signal.aborted) return;
+          setOrder(placedOrder);
         } catch (err) {
-          if (err instanceof ApiClientError && err.status === 401) {
-            onAuthExpired();
-            return;
-          }
+          if (signal.aborted) return;
+          if (err instanceof ApiClientError && [401, 403].includes(err.status)) throw err;
+          setBanner({ tone: 'warn', message: 'Order status could not be refreshed. Try Refresh again.' });
         }
       } else {
         setOrder(null);
@@ -109,7 +122,7 @@ export function GroupWorkspace({ groupId, currentUserId, onBack, onAuthExpired }
         clearPendingCheckout();
       }
     } catch (err) {
-      if (!mountedRef.current || activeGroupRef.current !== targetId) return;
+      if (signal.aborted || !mountedRef.current || activeGroupRef.current !== targetId) return;
       if (err instanceof ApiClientError && err.status === 401) {
         onAuthExpired();
         return;
@@ -123,7 +136,10 @@ export function GroupWorkspace({ groupId, currentUserId, onBack, onAuthExpired }
       }
       setBanner({ tone: 'error', message: err instanceof ApiClientError ? err.message : 'Could not load group.' });
     } finally {
-      if (mountedRef.current && activeGroupRef.current === targetId && showSpinner) setLoading(false);
+      if (refreshRequest.current === request) {
+        refreshRequest.current = null;
+        if (mountedRef.current) setLoading(false);
+      }
     }
   }, [clearPendingCheckout, groupId, onAuthExpired]);
 
@@ -153,6 +169,10 @@ export function GroupWorkspace({ groupId, currentUserId, onBack, onAuthExpired }
       },
       onAccessRevoked: () => {
         if (!mountedRef.current) return;
+        refreshRequest.current?.abort();
+        setLoading(false);
+        setIssuedInviteUrl(null);
+        setOrder(null);
         setBanner({ tone: 'error', message: 'Your access to this group was removed or expired.' });
         setGroup(null);
         setBasket(null);
@@ -164,6 +184,7 @@ export function GroupWorkspace({ groupId, currentUserId, onBack, onAuthExpired }
 
     return () => {
       mountedRef.current = false;
+      refreshRequest.current?.abort();
       if (refreshTimerRef.current !== null) {
         clearTimeout(refreshTimerRef.current);
         refreshTimerRef.current = null;
@@ -181,6 +202,7 @@ export function GroupWorkspace({ groupId, currentUserId, onBack, onAuthExpired }
     try {
       const next = await fn();
       if (!mountedRef.current || activeGroupRef.current !== groupId) return;
+      refreshRequest.current?.abort();
       setBasket(next);
       setGroup((prev) => prev && prev.id === groupId ? { ...prev, revision: next.revision, status: next.status } : prev);
       clearPendingCheckout();
@@ -526,7 +548,7 @@ export function GroupWorkspace({ groupId, currentUserId, onBack, onAuthExpired }
             })}
           </div>
 
-          {isHost && issuedInviteUrl && (
+          {isHost && isOpen && issuedInviteUrl && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div className="group-invite-url">{issuedInviteUrl}</div>
               <div className="group-actions">
@@ -708,7 +730,7 @@ export function GroupWorkspace({ groupId, currentUserId, onBack, onAuthExpired }
                               <Button
                                 variant="secondary"
                                 size="sm"
-                                disabled={busy}
+                                disabled={busy || mine.quantity >= 99}
                                 aria-label={`Increase ${dish.name}`}
                                 onClick={() =>
                                   void handleBasketMutation(() =>

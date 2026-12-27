@@ -67,3 +67,5 @@ Read ToolTrace, WelcomeView and GroupCreateForm in full. Rebuilt the trace as a 
 ## Search recovery and order history
 
 Source reads include ChatComposer, BasketPanel, DeliveryCelebration, OrdersView, OrderTrackingCard, layout.css, frontend-serving.test.ts and genie-hinglish.integration.ts. Checked composition events, basket bounds, focus handling, status transitions, responsive behavior, HTTP cache policies and multilingual approval checks. An individual lookup now aborts on cleanup and preserves a new ID typed during a lookup. The Hindi discovery test requires a nonempty result and compares each card with the source dish. The full genie.integration.ts read remains pending despite the added regression.
+
+Reviewed AuthView and PreferencesView signup, profile validation and account actions, plus ChatMessage actions, address recovery and approval state. Reviewed ExploreView filter submission, menus and cancellation. The Clear filters action now fetches the default results without relying on a pending React state update. The current inventory records 17 pending manual reads.

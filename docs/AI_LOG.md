@@ -66,3 +66,5 @@ Codex checked the free plan, applied Prisma migrations and verified the catalogu
 Codex revised the README, set the GitHub homepage, added an explicit hosted mode to the two-client MCP preview check and rebuilt the tool activity UI. Added three activity regression tests and enabled automatic unit test discovery. Reproduced a stale group restaurant selection in Chrome and fixed the group form. These changes do not establish independent authorship for shared files.
 
 Codex added a read-only recovery path for malformed first-step search responses, strengthened Hindi catalogue verification, and cancelled pending order lookups on unmount or identity change. The public provider failure and subsequent tests are recorded in VERIFICATION.md.
+
+Codex verified the hosted search and lookup fix and updated Explore to request the default page immediately after clearing filters. The local Chrome test checked the same query before and after the change.

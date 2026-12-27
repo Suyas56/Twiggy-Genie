@@ -11,18 +11,18 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [web/src/api/order-stream.ts](../web/src/api/order-stream.ts) | 379 | Equal | Read |
 | [web/src/api/sse.ts](../web/src/api/sse.ts) | 137 | Equal | Read |
 | [web/src/App.tsx](../web/src/App.tsx) | 1685 | Equal | Pending |
-| [web/src/components/auth/AuthView.tsx](../web/src/components/auth/AuthView.tsx) | 363 | Different or absent | Pending |
+| [web/src/components/auth/AuthView.tsx](../web/src/components/auth/AuthView.tsx) | 363 | Different or absent | Read |
 | [web/src/components/basket/BasketDetails.tsx](../web/src/components/basket/BasketDetails.tsx) | 25 | Different or absent | Read |
 | [web/src/components/basket/BasketPanel.tsx](../web/src/components/basket/BasketPanel.tsx) | 249 | Different or absent | Read |
 | [web/src/components/chat/ActiveChatView.tsx](../web/src/components/chat/ActiveChatView.tsx) | 71 | Different or absent | Read |
 | [web/src/components/chat/ChatComposer.tsx](../web/src/components/chat/ChatComposer.tsx) | 273 | Equal | Read |
-| [web/src/components/chat/ChatMessage.tsx](../web/src/components/chat/ChatMessage.tsx) | 437 | Equal | Pending |
+| [web/src/components/chat/ChatMessage.tsx](../web/src/components/chat/ChatMessage.tsx) | 437 | Equal | Read |
 | [web/src/components/chat/ConstraintsStrip.tsx](../web/src/components/chat/ConstraintsStrip.tsx) | 126 | Equal | Read |
 | [web/src/components/chat/DishSuggestionCard.tsx](../web/src/components/chat/DishSuggestionCard.tsx) | 48 | Different or absent | Read |
 | [web/src/components/chat/PreviewCard.tsx](../web/src/components/chat/PreviewCard.tsx) | 163 | Different or absent | Read |
 | [web/src/components/chat/ToolTrace.tsx](../web/src/components/chat/ToolTrace.tsx) | 72 | Different or absent | Read |
 | [web/src/components/chat/WelcomeView.tsx](../web/src/components/chat/WelcomeView.tsx) | 161 | Different or absent | Read |
-| [web/src/components/explore/ExploreView.tsx](../web/src/components/explore/ExploreView.tsx) | 456 | Different or absent | Pending |
+| [web/src/components/explore/ExploreView.tsx](../web/src/components/explore/ExploreView.tsx) | 459 | Different or absent | Read |
 | [web/src/components/groups/GroupCreateForm.tsx](../web/src/components/groups/GroupCreateForm.tsx) | 190 | Different or absent | Read |
 | [web/src/components/groups/GroupJoinCard.tsx](../web/src/components/groups/GroupJoinCard.tsx) | 48 | Equal | Read |
 | [web/src/components/groups/GroupOrdersView.tsx](../web/src/components/groups/GroupOrdersView.tsx) | 298 | Equal | Read |
@@ -33,7 +33,7 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [web/src/components/orders/DeliveryCelebration.tsx](../web/src/components/orders/DeliveryCelebration.tsx) | 190 | Equal | Read |
 | [web/src/components/orders/OrdersView.tsx](../web/src/components/orders/OrdersView.tsx) | 366 | Different or absent | Read |
 | [web/src/components/orders/OrderTrackingCard.tsx](../web/src/components/orders/OrderTrackingCard.tsx) | 241 | Equal | Read |
-| [web/src/components/profile/PreferencesView.tsx](../web/src/components/profile/PreferencesView.tsx) | 357 | Equal | Pending |
+| [web/src/components/profile/PreferencesView.tsx](../web/src/components/profile/PreferencesView.tsx) | 357 | Equal | Read |
 | [web/src/components/ui/Badge.tsx](../web/src/components/ui/Badge.tsx) | 14 | Equal | Read |
 | [web/src/components/ui/BrandMark.tsx](../web/src/components/ui/BrandMark.tsx) | 10 | Different or absent | Read |
 | [web/src/components/ui/Button.tsx](../web/src/components/ui/Button.tsx) | 34 | Equal | Read |

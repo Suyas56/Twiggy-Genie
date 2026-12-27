@@ -212,3 +212,7 @@ The service at [Twiggy Genie](https://twiggy-genie-suyas56.onrender.com) runs re
 ## Invalid response recovery
 
 The hosted browser received PROVIDER_INVALID_RESPONSE on a discovery request. A regression reproduced the error against the previous compiled service. After rebuilding with `node node_modules/typescript/bin/tsc -p tsconfig.build.json`, the same test passed, returning a labelled local MCP result without allowing a malformed edit. `npm.cmd run verify:db` on disposable PostgreSQL passed 155, failed 0 and skipped 2. `npm.cmd run typecheck` passed. `npm.cmd run build:web` built in 5.56s with a 547.36 kB bundle warning. `npm.cmd test` passed all 166. The local Chrome probe `node .local/ui-check/lookup.cjs` held a lookup while navigating away, observed net::ERR_ABORTED and verified an enabled, empty lookup on return.
+
+## Explore and hosted recovery
+
+At 1d9fd78, the hosted checkout lookup probe observed net::ERR_ABORTED when navigating away. The browser returned a ₹272 suggestion with one matching search step and no document overflow at 1440 and 390 pixels. The local Explore probe reproduced a stale empty list after clearing a search. After the change, `npm.cmd run build:web` completed in 15.33s with a 547.41 kB chunk warning and `node .local/ui-check/explore.cjs` restored ten restaurants after clearing a zero-result filter.

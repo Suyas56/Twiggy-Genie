@@ -93,8 +93,10 @@ export function ExploreView({
   );
 
   const runSearch = useCallback(
-    async (targetPage: number) => {
-      const built = buildFilters(targetPage);
+    async (targetPage: number, reset = false) => {
+      // State updates from Clear filters are batched. Send only pagination
+      // on reset so stale inputs cannot silently narrow the refreshed list.
+      const built = reset ? { page: 1, limit: 10 } : buildFilters(targetPage);
       if (typeof built === 'string') {
         setError(built);
         return;
@@ -331,6 +333,7 @@ export function ExploreView({
                     setMinRating('');
                     setMaxEta('');
                     setMinSpice('');
+                    void runSearch(1, true);
                   }}
                 >
                   Clear filters

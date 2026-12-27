@@ -939,6 +939,14 @@ export function createGenie(db: PrismaClient, config: Config, options: {
         output = await invokeProvider(stepProvider, { ...buildContext(), observations: [...observations], signal },
           publish, turn, diag, provider.reportsRequests, options.evaluationPacing);
       } catch (error) {
+        // Discard malformed model output. Only an explicit discovery request
+        // can restart locally, and only before any tool has been attempted.
+        if (error instanceof ProviderFailure && error.code === 'PROVIDER_INVALID_RESPONSE'
+          && step === 0 && !observations.length && !signal.aborted && !input.action
+          && editPlan?.kind === 'find' && /^(?:find|search|show|recommend|suggest)\b/i.test(input.text.trim())) {
+          diag.provider_error = error.code;
+          if (await local(true)) return;
+        }
         if (error instanceof ProviderFailure && ['PROVIDER_TIMEOUT','PROVIDER_RATE_LIMIT','PROVIDER_UNAVAILABLE','PROVIDER_QUOTA_EXHAUSTED'].includes(error.code)
           && !observations.length && !hadCartWrite && !hadOrderCancel && !hadPreview && !signal.aborted) {
           diag.provider_error = error.code;

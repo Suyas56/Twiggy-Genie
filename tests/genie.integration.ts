@@ -870,3 +870,20 @@ test('a quantity-only follow-up cannot let the provider add a suggested dish to 
   assert.equal(attempts, 0);
   assert.equal((await orders(a)).length, 0);
 });
+
+test('malformed provider output can recover a read-only search but never a basket edit', async () => {
+  const a = await localFixture();
+  const { id } = await genie.create(a.req);
+  const malformed = newHost({ provider: { async step() {
+    return { output: { type: 'unrecognized' } } as never;
+  } } });
+  const events = await malformed.send(a.req, id, message('Find a vegetarian Mysore Masala Dosa under INR 300 without peanuts'));
+  const found = events.find(event => event.type === 'suggestions');
+  assert.ok(found && found.dishes.length > 0, 'expected real catalogue results');
+  assert.ok(found.dishes.every(d => d.price <= 300 && /dosa/i.test(d.name)));
+  assert.ok(events.some(e => e.type === 'tool' && e.name === 'search_restaurants' && e.outcome === 'success'));
+  assert.ok(events.some(e => e.type === 'assistant' && e.text.includes('Local mode')));
+  code(await malformed.send(a.req, id, message('Add one D2114')), 'PROVIDER_INVALID_RESPONSE');
+  assert.equal((await a.rest('/api/cart')).total, 0);
+  assert.equal((await orders(a)).length, 0);
+});

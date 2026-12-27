@@ -2,6 +2,12 @@ import type { PrismaClient } from '../generated/prisma/client.ts';
 import { normalized } from './language.ts';
 
 const historyLimit = 30;
+// Only a request to see a usual dish, never an instruction to reorder it.
+export function usualRequest(text: string) {
+  const request = /^(?:(?:show|suggest|recommend)(?: me)? |what(?:'s| is) )?(?:my|your|the) usual(?: (?:from|at) ([\p{L}\p{N} &'’.-]{1,80}))?[?!.]?$/iu.exec(text.trim());
+  if (!request) return;
+  return { restaurant: request[1]?.trim().replace(/[.!]$/, '') };
+}
 type Signal = { count: number; recent: number };
 type Preferences = { dishes: Map<string, Signal>; cuisines: Map<string, Signal> };
 type HistoryOrder = { created_at: Date; items: { dish_id: string }[]; cuisine?: string };

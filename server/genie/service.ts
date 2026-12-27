@@ -33,7 +33,7 @@ import {
   normalized, orderRequest, shoppingFromText, wantsPreview, type ResponseLanguage
 } from './language.ts';
 import { createGenieMcp, type AccountPrincipal } from './mcp.ts';
-import { readPreferences } from './preferences.ts';
+import { readPreferences, usualRequest } from './preferences.ts';
 import {
   agentTools, buildProviderCartSummary, buildProviderRecommendations, extractRecentContextHints,
   isAgentMcpTool, providerMessages, providerResult, providerStep,
@@ -524,6 +524,44 @@ export function createGenie(db: PrismaClient, config: Config, options: {
         'Abhi koi active order preview nahi hai. Pehle order review karne ko bolein, phir confirm kar sakte hain.',
         'अभी कोई सक्रिय ऑर्डर प्रीव्यू नहीं है। पहले ऑर्डर रिव्यू करने के लिए कहें, फिर पुष्टि करें।'
       ));
+      return;
+    }
+
+    const usual = usualRequest(input.text);
+    if (usual && !shopping.unverified_allergy) {
+      diag.route = 'deterministic';
+      diag.intent = 'discovery_broad';
+      const history = await abortable(readPreferences(db, principal.id, clock()), signal);
+      if (!history.dishes.size) {
+        clarify(t('No completed personal orders yet. What would you like to try?',
+          'Abhi koi completed personal order nahi hai. Kya try karna hai?',
+          'अभी कोई व्यक्तिगत ऑर्डर पूरा नहीं हुआ है। क्या आज़माना चाहेंगे?'));
+        return;
+      }
+      const menu = await call('search_restaurants', {
+        ...policy.discover({}), restaurant_name: usual.restaurant, city: saved.city, page: 1, limit: 20
+      });
+      const eligible = applySoftFilters(discoveryDishes(menu), shopping);
+      const byId = new Map(eligible.map(dish => [dish.id, dish]));
+      const ranked = [...history.dishes].sort(([, a], [, b]) => b.count - a.count || b.recent - a.recent);
+      const dishes = ranked.flatMap(([id]) => {
+        const dish = byId.get(id);
+        return dish && dish.price <= (shopping.discovery_budget ?? Infinity) &&
+          dish.price <= (policy.rules.ceiling ?? Infinity) && dish.eta_minutes <= (policy.maxEtaMinutes ?? Infinity)
+          ? [toSuggestion(dish, privateValues)] : [];
+      }).slice(0, 3);
+      events.push({ type: 'suggestions', dishes });
+      if (!dishes.length) {
+        clarify(t('No previous dish matches this search now. Would you like other options?',
+          'Pichle orders se koi match nahi mila. Doosre options chahiye?',
+          'पिछले ऑर्डर से कोई मेल नहीं मिला। दूसरे विकल्प देखें?'));
+        return;
+      }
+      changes.clarification = null;
+      events.push({ type: 'assistant', text: t(
+        'From your completed orders, ranked by frequency and then recency. Choose a dish to add it.',
+        'Aapke completed orders se, sabse zyada mangaye pehle. Add karne ke liye dish chunein.',
+        'आपके पूरे हुए ऑर्डर से, सबसे अधिक मंगाए गए पहले। जोड़ने के लिए डिश चुनें।') });
       return;
     }
 

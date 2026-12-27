@@ -699,6 +699,17 @@ test('only completed owned orders feed preference context with isolation and pol
   assert(seenPrefsA?.top_dishes.some(name => /Mysore Masala Dosa/i.test(name)), 'Completed personal order should populate account A preferences');
   assert.deepEqual(seenPrefsA?.top_cuisines, ['south indian']);
   assert.equal(seenPrefsB, undefined, 'Account B must never see Account A preferences');
+  const usual = async (owner: typeof a, text: string) =>
+    genie.send(owner.req, (await genie.create(owner.req)).id, message(text));
+  const matched = await usual(a, 'Show my usual from Sweet Corner 85');
+  const cards = matched.find(event => event.type === 'suggestions');
+  assert(cards && cards.dishes[0]?.id === dosa.dish_id);
+  const missing = await usual(a, 'Your usual from Meghana’s?');
+  assert(missing.some(event => event.type === 'clarification'));
+  assert(!missing.some(event => event.type === 'suggestions' && event.dishes.length));
+  const firstVisit = await usual(b, 'My usual?');
+  assert(firstVisit.some(event => event.type === 'clarification'));
+  assert(!firstVisit.some(event => event.type === 'suggestions'));
   assert.equal((await a.rest('/api/cart')).total, 0);
   assert.equal((await orders(a)).length, 2);
   assert.equal((await orders(b)).length, 0);

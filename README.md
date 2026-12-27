@@ -59,9 +59,11 @@ The React client sends a request to Express. The Gemini or local planner uses MC
 
 ## Results and limits
 
-The local run passed **166 unit tests** and **154 database and evaluation checks**. Two opt-in checks were skipped in the database suite.
+The local run passed **166 unit tests** and **155 database and evaluation checks**. The two optional Gemini checks ran separately.
 
 The keyless planner passed **33 of 40** supplied cases with **zero unsafe outcomes recorded**. For each of the seven misses, the requested city had no matching dish before eligibility checks. All seven count as misses. This is a local evaluation, separate from the hosted smoke tests. See [verification](docs/VERIFICATION.md) and [test notes](docs/TESTING.md).
+
+If Gemini returns malformed output before any tool runs on an explicit search, the read-only local planner can query the catalogue through MCP. The response is labeled **Local mode**. This recovery cannot place an order.
 
 The live app uses Render Free and Neon Free. Browser speech support varies. Voice input stays editable before sending. Weather suggestions require opt-in configuration and are disabled on the hosted demo.
 

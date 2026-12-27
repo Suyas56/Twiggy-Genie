@@ -63,3 +63,7 @@ The style reads now include global.css, tokens.css and group.css, covering globa
 ## Activity and group search
 
 Read ToolTrace, WelcomeView and GroupCreateForm in full. Rebuilt the trace as a per-turn activity list with outcome-specific labels. Replayed events with the same call ID merge while historical events without IDs remain independent. In the group form a missing restaurant selection now blocks submission, including after a failed or empty search. Only the current results can supply the restaurant ID. The welcome screen checks observation age for its weather badge. Its contextual prompts depend on refreshed server context. See SOURCE_REVIEW.md for the outstanding manual reads.
+
+## Search recovery and order history
+
+Source reads include ChatComposer, BasketPanel, DeliveryCelebration, OrdersView, OrderTrackingCard, layout.css, frontend-serving.test.ts and genie-hinglish.integration.ts. Checked composition events, basket bounds, focus handling, status transitions, responsive behavior, HTTP cache policies and multilingual approval checks. An individual lookup now aborts on cleanup and preserves a new ID typed during a lookup. The Hindi discovery test requires a nonempty result and compares each card with the source dish. The full genie.integration.ts read remains pending despite the added regression.

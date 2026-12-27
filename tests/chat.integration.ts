@@ -293,13 +293,19 @@ test('explicit order reads and cancellation enforce host negation/ownership guar
 
 test('Gemini HTTP retries one tool call without repeating the authorized cart mutation', async () => {
   let attempts = 0;
-  const advanced = createGeminiProvider('synthetic-key', undefined, async () => {
+  const signature = Buffer.from('synthetic-provider-signature').toString('base64');
+  let replayed = false;
+  const advanced = createGeminiProvider('synthetic-key', undefined, async (_url, init) => {
     if (++attempts === 1) return Response.json({ error: { message: 'Temporarily unavailable' } }, { status: 503 });
     if (attempts === 2) {
-      return Response.json({ candidates: [{ content: { role: 'model', parts: [{ functionCall: {
+      return Response.json({ candidates: [{ content: { role: 'model', parts: [{ thoughtSignature: signature, functionCall: {
         name: 'add_to_cart', args: { dish_id: dosa.dish_id, restaurant_id: dosa.restaurant_id, quantity: 1 }
       } }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 31, candidatesTokenCount: 14, totalTokenCount: 45 } });
     }
+    const request = JSON.parse(String(init?.body));
+    replayed = request.contents.some((message: { role: string; parts: { thoughtSignature?: string; functionCall?: { name: string } }[] }) =>
+      message.role === 'model' && message.parts.some(part =>
+        part.functionCall?.name === 'add_to_cart' && part.thoughtSignature === signature));
     return Response.json({ candidates: [{ content: { role: 'model', parts: [{ text: 'Added Mysore Masala Dosa to your basket.' }] }, finishReason: 'STOP' }],
       usageMetadata: { promptTokenCount: 40, candidatesTokenCount: 8, totalTokenCount: 48 } });
   });
@@ -315,6 +321,7 @@ test('Gemini HTTP retries one tool call without repeating the authorized cart mu
     assert.equal(bodyEvent(result, 'usage').requests, 2);
     assert.equal(bodyEvent(result, 'cart').cart.items[0].quantity, 1);
     assert.deepEqual(await submitAdd(), result);
+    assert.equal(replayed, true, 'Gemini must receive the original tool signature on the next request');
     assert.equal(writes, 1);
     assert.equal(attempts, 3);
     assert.equal((await cart(a)).total, 272);
@@ -345,7 +352,15 @@ test('explicit unavailable dishes retain search constraints and only show eligib
     const ask = async (text: string) => collect(await a.send(messages(id), message(text), { agent: hostile.url }));
     const none = await ask('Order two saffron moon dumplings.');
     assert.match(bodyEvent(none, 'assistant').text, /No eligible dishes matched .*saffron moon dumplings/i);
+    assert.match(bodyEvent(none, 'assistant').text, /Show alternatives.*current restrictions/i);
     assert.equal(bodyEvent(none, 'suggestions').dishes.length, 0);
+    const beforeFallback = providerSteps;
+    const fallback = await ask('Show alternatives');
+    assert.equal(providerSteps, beforeFallback);
+    const options = bodyEvent(fallback, 'suggestions').dishes;
+    assert(options.length > 0);
+    assert(options.every(d => d.price * 2 <= 300));
+    assert.equal((await cart(a)).total, 0);
     const alternatives = await ask('I want sapphire dosa without dairy under 280 within 30 minutes.');
     assert.match(bodyEvent(alternatives, 'assistant').text, /related eligible dosa alternatives/is);
     const suggested = bodyEvent(alternatives, 'suggestions').dishes;

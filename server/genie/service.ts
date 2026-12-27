@@ -991,9 +991,20 @@ export function createGenie(db: PrismaClient, config: Config, options: {
           }
         }
         if (suggestionsEmitted && lastSearchTotal === 0 && !latestSearchDishes?.length &&
-            !(output.type === 'answer' && /\b(?:no (?:eligible|matching|suitable|available)|no match|unavailable|not available|couldn.t find)\b/i.test(output.text)
-              && isSafeModelProse(output.text, { hadCartWrite, hadOrderWrite: false, hadOrderCancel }))) {
+            !hadCartWrite && !hadPreview && !hadOrderRead && !hadOrderCancel) {
           const count = editPlan?.kind === 'find' ? editPlan.count : 1;
+          if (output.type === 'answer' && /\b(?:no (?:eligible|matching|suitable|available)|no match|unavailable|not available|couldn.t find)\b/i.test(output.text)
+              && isSafeModelProse(output.text, { hadCartWrite, hadOrderWrite: false, hadOrderCancel })) {
+            const next = t(
+              'Type “Show alternatives” to search within your current restrictions.',
+              'Inhi restrictions ke saath doosre options ke liye “Show alternatives” likhein.',
+              'इन्हीं शर्तों के साथ दूसरे विकल्प खोजने के लिए “Show alternatives” लिखें।');
+            const offer = saved.city + ' · ×' + count + ' · ' + next;
+            const text = output.text.slice(0, 1800).trimEnd() + '\n' + offer;
+            events.push({ type: 'assistant', text });
+            changes.clarification = offer;
+            return;
+          }
           clarify(saved.city + ' · ×' + count + ' · ' + t(
             'No eligible match in this search. Keep your restrictions and try “Show alternatives”?',
             'Koi match nahi mila. Inhi restrictions ke saath “Show alternatives” try karein?',

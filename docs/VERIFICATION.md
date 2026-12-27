@@ -276,3 +276,11 @@ Release 350382a passed 166 unit tests with npm.cmd run verify and 172 database a
 Render reported 4acfa6c live on the existing free service. Warm probes returned 200 at /, /live and /health. The home page took 0.33 seconds. This sample does not establish cold-start availability. An upstream failure before the initial document or a third-party token POST reaches the app can still occur.
 
 `node scripts/check-mcp.mjs --live` verified isolation and a single-approval INR 272 preview. MCP Inspector CLI 2.21.0 returned D2114 at INR 272. Hosted probes verified the saved budget cap, two approvals at INR 2176, private tracking and cancellation. Browser checks passed for navigation, explore reset, group refresh, drawers, lookup cancellation and a deliberately injected first /api/me 502. The last check recovered with one demo login POST and asked a first-time user for clarification on “Show my usual”.
+
+## Budget and memory walkthrough regression
+
+On a Bengaluru demo profile without a saved budget, search for a vegetarian Mysore Masala Dosa under INR 300 without peanuts. Add the INR 272 result and request two. Before the fix the total reached INR 544. The corrected basket keeps one item at INR 272, even after moving to a new chat. Explicitly raising the shopping budget to INR 600 permits two without changing the saved profile.
+
+A fresh server build already recognized “Show my usual”. The older rehearsal process predated that build. Tests now cover lookup before and after delivery, the same and a new conversation, a restaurant-specific question, a newly restricted budget and no accidental reorder. A local browser session confirmed the delivered dosa returned as a suggestion with an empty basket.
+
+The production build, type checking and 170 unit tests passed. The final disposable PostgreSQL run of npm run verify:db passed 174 checks with two optional live Gemini checks skipped. The historical 40-task numbers are from the earlier local evaluation.

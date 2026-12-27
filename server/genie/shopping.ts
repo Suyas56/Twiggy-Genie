@@ -21,6 +21,14 @@ export function shoppingPolicy(saved: SavedConstraints, task: ShoppingConstraint
   };
   return {
     budgetOverride: task.shopping_budget,
+    // Bind the search limit when a recommendation becomes a cart line.
+    // Only an explicit shopping budget may raise a previously active limit.
+    budgetForCart(active?: number) {
+      if (task.shopping_budget !== undefined) return task.shopping_budget;
+      const cap = task.discovery_budget;
+      if (cap === undefined || cap >= (active ?? Infinity) || cap >= (saved.budget ?? Infinity)) return undefined;
+      return cap;
+    },
     maxEtaMinutes: task.max_eta_minutes,
     rules,
     filters: { diet: effectiveDiet, exclude_allergens, max_price: maxDishPrice },

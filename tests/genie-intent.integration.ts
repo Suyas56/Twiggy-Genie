@@ -169,7 +169,14 @@ test('Genie v2 executes multi-step discovery, selection, absolute edit, and cons
   const turnI = await genie.send(a.req, id, msg('What have I got in my basket now?'));
   assert(assistantText(turnI).includes(`1 × ${expectedSecond.name}`));
 
-  // Absolute set quantity
+  // Selection carries the search cap even though the saved profile allows 1000.
+  assert.equal(cartAfterE.budget, 400);
+  assert(expectedSecond.price * 2 > 400);
+  await genie.send(a.req, id, msg('Actually make it two.'));
+  assert.equal((await a.rest('/api/cart')).items[0].quantity, 1);
+  await genie.send(a.req, id, msg('Set my shopping budget to INR 800'));
+
+  // Absolute set quantity after the explicit increase
   await genie.send(a.req, id, msg('Actually make it two.'));
   assert.equal((await a.rest('/api/cart')).items[0].quantity, 2);
 

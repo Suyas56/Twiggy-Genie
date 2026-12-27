@@ -83,3 +83,5 @@ Codex added a read-only usual-dish path using completed personal orders and curr
 Codex rewrote the README around the hosted Render demo, MCP Inspector, measured local evaluation and setup instructions. Source and asset credits remain in PROVENANCE.md. No runtime changes.
 
 Codex consolidated public documentation. Detailed benchmarking and review worksheets remain local. Source attribution and the AI assistance record remain public. Eleven files were still pending a full manual read at the last inventory. No runtime code changed.
+
+Codex carried discovery limits into Genie basket writes, extended read-only history questions and added browser and integration verification. The first full run exposed an obsolete over-budget expectation and two fixture signup rate limits. Updated the expectation to require explicit consent to raise the limit and used isolated account fixtures. The repeat database suite passed 174 checks, skipped two optional provider checks and failed none.

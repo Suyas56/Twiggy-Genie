@@ -4,7 +4,8 @@ import { normalized } from './language.ts';
 const historyLimit = 30;
 // Only a request to see a usual dish, never an instruction to reorder it.
 export function usualRequest(text: string) {
-  const request = /^(?:(?:show|suggest|recommend)(?: me)? |what(?:'s| is) )?(?:my|your|the) usual(?: (?:from|at) ([\p{L}\p{N} &'’.-]{1,80}))?[?!.]?$/iu.exec(text.trim());
+  const prompt = text.trim().replace(/^what do i (?:usually|normally) order(?=\s|[?!.]?$)/iu, 'my usual');
+  const request = /^(?:(?:show|suggest|recommend)(?: me)? |what(?:'s| is) )?(?:my|your|the) usual(?: (?:from|at) ([\p{L}\p{N} &'’.-]{1,80}))?[?!.]?$/iu.exec(prompt);
   if (!request) return;
   return { restaurant: request[1]?.trim().replace(/[.!]$/, '') };
 }

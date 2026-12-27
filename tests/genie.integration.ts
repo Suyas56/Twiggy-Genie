@@ -898,3 +898,54 @@ test('malformed provider output can recover a read-only search but never a baske
   assert.equal((await a.rest('/api/cart')).total, 0);
   assert.equal((await orders(a)).length, 0);
 });
+
+async function demoAccount() {
+  const auth = createAuth(db, config);
+  const cookie = await auth.signup(signupBody({ budget: undefined, diet: 'nonveg', allergens: [] }));
+  return signedInAccount(auth.cookieName + '=' + cookie);
+}
+
+test('walkthrough: a card selection carries the search cap into subsequent edits without saving a profile budget', async () => {
+  const a = await demoAccount();
+  const { id } = await genie.create(a.req);
+  const search = await genie.send(a.req, id, message('Find a vegetarian Mysore Masala Dosa under INR 300 without peanuts'));
+  assert(search.some(event => event.type === 'suggestions' && event.dishes.some(item => item.id === dosa.dish_id)));
+  const selected = await genie.send(a.req, id, message('Add 1 Mysore Masala Dosa', { type: 'add', args: dosa }));
+  assert(selected.some(event => event.type === 'cart' && event.cart.total === 272));
+  await genie.send(a.req, id, message('Make it two'));
+  const cart = await a.rest('/api/cart');
+  assert.equal(cart.total, 272);
+  assert.equal(cart.budget, 300);
+  const fresh = await genie.create(a.req);
+  await genie.send(a.req, fresh.id, message('Make it two'));
+  assert.equal((await a.rest('/api/cart')).total, 272);
+  await genie.send(a.req, id, message('Set my shopping budget to INR 600'));
+  await genie.send(a.req, id, message('Make it two'));
+  assert.equal((await a.rest('/api/cart')).total, 544);
+  assert.equal((await a.rest('/api/me')).profile.budget ?? null, null);
+});
+
+test('walkthrough: Show my usual finds a delivered card in the original chat and in a new chat', async () => {
+  const a = await demoAccount();
+  const { id } = await genie.create(a.req);
+  const send = (text: string) => genie.send(a.req, id, message(text));
+  await send('Find a vegetarian Mysore Masala Dosa under INR 300 without peanuts');
+  await genie.send(a.req, id, message('Add 1 Mysore Masala Dosa', { type: 'add', args: dosa }));
+  const preview = getPreview(await send('Review order'));
+  const placed = await genie.send(a.req, id, consent(preview));
+  assert(placed.some(event => event.type === 'order'));
+  const before = await send('Show my usual');
+  assert(!before.some(event => event.type === 'suggestions' && event.dishes.length));
+  now = (await orders(a))[0].estimated_delivery_at.getTime() + 1000;
+  for (const chat of [id, (await genie.create(a.req)).id]) {
+    const response = await genie.send(a.req, chat, message('Show my usual'));
+    assert(response.some(event => event.type === 'suggestions' && event.dishes[0]?.id === dosa.dish_id));
+  }
+  const question = await send('What do I usually order from Sweet Corner 85?');
+  assert(question.some(event => event.type === 'suggestions' && event.dishes[0]?.id === dosa.dish_id));
+  await a.rest('/api/me/profile', 'PATCH', { budget: 100 });
+  const restricted = await send('Show my usual');
+  assert(!restricted.some(event => event.type === 'suggestions' && event.dishes.length));
+  assert.equal((await a.rest('/api/cart')).total, 0);
+  assert.equal((await orders(a)).length, 1);
+});

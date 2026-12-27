@@ -1420,8 +1420,9 @@ type CartAction =
 async function editCart(db: PrismaClient, action: CartAction, call: Call,
   policy: ReturnType<typeof shoppingPolicy>, profile_revision: number, snapshot?: McpOutput<'view_cart'>) {
   const cart = snapshot ?? await call('view_cart', {});
+  const budget = policy.budgetForCart(cart.budget);
   const guard = { cart_id: cart.id, cart_version: cart.version, profile_revision,
-    ...policy.rules, budget_override: policy.budgetOverride };
+    ...policy.rules, budget_override: budget };
   const args = action.args;
   if ('action' in args && (args.action === 'clear' || (args.action === 'set_quantity' && args.quantity === 0))) {
     return call('edit_cart', args, guard);
@@ -1454,7 +1455,7 @@ async function editCart(db: PrismaClient, action: CartAction, call: Call,
     throw new ToolRejection(conflict, undefined, prospective, detail);
   }
   return action.type === 'add'
-    ? call('add_to_cart', { ...action.args, budget: policy.budgetOverride }, guard)
+    ? call('add_to_cart', { ...action.args, budget }, guard)
     : call('edit_cart', action.args, guard);
 }
 

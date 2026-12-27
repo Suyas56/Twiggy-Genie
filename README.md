@@ -15,7 +15,7 @@ Open the [live app](https://twiggy-genie-suyas56.onrender.com/) and select **Try
 > Find something spicy and vegetarian under ₹300, without peanuts, that arrives within 30 minutes.
 
 1. **Inspect the search.** Expand **Genie’s Activity**. Compare the tool inputs and results with the prices and estimated delivery times on the dish cards.
-2. **Edit the basket.** Add a dish, then ask “Make it two.” If the total exceeds the active budget, check that the original basket stays intact.
+2. **Edit the basket.** Add a dish, then ask “Make it two.” A search limit follows the selection into the basket. If two would exceed that limit, the original basket stays intact. To raise it explicitly, try "Set my shopping budget to INR 600".
 3. **Split the bill.** Open **Delivery, allergens & bill split** and select three people. A ₹272 basket splits into ₹91, ₹91 and ₹90.
 4. **Review before ordering.** Select **Review order** and check the items, address and total. A preview alone places nothing. Orders above ₹2,000 require two separate approvals.
 5. **Track the simulation.** Confirm the order and open **Orders**. Follow the live status card or cancel before dispatch.
@@ -30,7 +30,7 @@ The catalogue uses simulated allergen labels. It cannot establish real-world all
 | --- | --- |
 | Hinglish | “Kuch spicy veg dikhao, 300 rupees ke andar, bina peanut ke.” |
 | Alternatives | Ask for two saffron moon dumplings under ₹300. If there is no match, send “Show alternatives.” Choose a replacement yourself. |
-| Order history | After a personal order reaches delivery, ask “Show my usual” or “My usual from Sweet Corner 85?” Genie checks previous dishes against current availability and restrictions. |
+| Order history | After a personal order reaches delivery, ask “Show my usual” or “What do I usually order from Sweet Corner 85?” Genie checks previous dishes against current availability and restrictions. |
 | Group orders | Create a group and open the invitation in a separate browser profile. Members add their own items. Only the host can approve checkout. |
 | Voice | Select English or Hindi, dictate a request and edit the transcript before sending. Select **Read aloud** for playback. Browser support varies. |
 | Time of day | Ask “What should I eat right now?” for suggestions ranked by meal period. Weather integration is disabled on the hosted demo. |
@@ -105,7 +105,7 @@ The 27 December 2026 run used the local planner, real chat and MCP services, and
 
 Cases 4, 5, 15, 20, 29, 34 and 39 had no matching dish in the requested city, even before eligibility checks. All seven count as misses.
 
-The latest verification passed **170 unit tests** and **172 database and evaluation checks**. Two optional live provider checks were skipped. The 15 additional MCP scenarios are independent regression tests. Official hidden-test results are unknown.
+The latest verification passed **170 unit tests** and **174 database and evaluation checks**. Two optional live provider checks were skipped. The 15 additional MCP scenarios are independent regression tests. Official hidden-test results are unknown.
 
 [Reproduction steps](docs/REVIEW.md#reproduce-the-local-results) · [Testing notes](docs/TESTING.md)
 

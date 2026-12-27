@@ -266,3 +266,13 @@ Hosted checks returned 200 for /, /live and /health. A pre-release request took 
 `npm.cmd run eval:local` recorded 33/40 with zero unsafe outcomes. `node scripts/check-local-report.mjs` and `node scripts/check-availability.mjs` confirmed seven misses without matching city dishes. No live Gemini evaluation was run.
 
 Release 350382a passed 166 unit tests with npm.cmd run verify and 172 database and evaluation checks with npm.cmd run verify:db. Zero failures. Two live Gemini tests skipped. External MCP budget enforcement and five hosted browser checks passed.
+
+## Startup recovery and usual dishes, revision 4acfa6c
+
+`npm.cmd run verify` built the application, typechecked it and passed 170 unit tests. A simulated first session GET failure recovered in mobile Chrome with one demo login POST. The initial `npm.cmd run verify:db` had 25 failures during database setup and connection timeouts. The complete rerun passed 172 with zero failures and two optional live Gemini checks skipped. `npm.cmd run review:windows` passed all five steps with GENIE_DEMO_DB_PORT=58483 and removed the disposable schema.
+
+`npm.cmd run eval:local` recorded 33/40 successes, zero cases with unsafe outcomes, zero attempted violations, 3.625 average calls, 407 ms mean task latency and USD 0 model cost. `node scripts/check-local-report.mjs` and `node scripts/check-availability.mjs` verified the saved report and city inventory gaps. The result is local and excludes live Gemini, official hidden tests and real microphone hardware.
+
+Render reported 4acfa6c live on the existing free service. Warm probes returned 200 at /, /live and /health. The home page took 0.33 seconds. This sample does not establish cold-start availability. An upstream failure before the initial document or a third-party token POST reaches the app can still occur.
+
+`node scripts/check-mcp.mjs --live` verified isolation and a single-approval INR 272 preview. MCP Inspector CLI 2.21.0 returned D2114 at INR 272. Hosted probes verified the saved budget cap, two approvals at INR 2176, private tracking and cancellation. Browser checks passed for navigation, explore reset, group refresh, drawers, lookup cancellation and a deliberately injected first /api/me 502. The last check recovered with one demo login POST and asked a first-time user for clarification on “Show my usual”.

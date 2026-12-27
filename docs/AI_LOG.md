@@ -77,3 +77,5 @@ Codex corrected the hosted demo instructions and drafted the three-line descript
 Codex added MCP boundary and recovery tests, checked replay of a synthetic Gemini signature and added an opt-in alternative search after empty provider results. The updated chat test verifies the two-portion budget, absence of further provider calls and unchanged cart. The model evaluation and independent MCP scenarios are separate measurements.
 
 Codex enforced the approved external MCP spending cap inside the cart write transaction, updated discovery limits and tested rejection and reset behavior. React now builds separately for browser cache reuse. No billing settings or credentials changed.
+
+Codex added a read-only usual-dish path using completed personal orders and current MCP results, deferred Gemini SDK loading and added bounded gateway retries to two GET paths. It also added the local metrics and Inspector instructions to the README. Live provider calls were excluded from testing.

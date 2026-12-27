@@ -95,3 +95,7 @@ For mobile regression testing open Menu or Basket at 390px. Escape should restor
 ## Fifteen additional MCP scenarios
 
 Run `npm run build` then `node --test --test-name-pattern="Reviewer:" tests/mcp.integration.ts` with the supplied catalogue and a disposable loopback TEST_DATABASE_URL. The tests use fresh identities and the HTTP transport. They cover three price boundaries, an ETA boundary, five rejection and recovery paths, three exact basket caps, a rejected edit, a cleared and rebuilt basket and an injected restaurant description during checkout. These are independent scenarios, not the organizers' private tasks.
+
+## Readiness and repeat preferences
+
+Run `node --test tests/startup.test.ts` for simulated gateway status codes, cancellation and read-only phrasing. Run `npm run build` then `node --test --test-name-pattern="only completed owned" tests/genie.integration.ts` with disposable test PostgreSQL. This fixture checks account isolation, a previous order at Sweet Corner 85, an unmatched restaurant and a first visit. It verifies that the cart stays empty.

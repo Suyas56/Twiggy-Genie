@@ -156,4 +156,4 @@ For hosting, see the [deployment guide](docs/DEPLOYMENT.md) and [Dockerfile](Doc
 
 ## Project history and AI use
 
-Maintained by Suyash. This edition began from a downloaded workspace without Git history. The [source and asset credits](docs/PROVENANCE.md) document the original project and shared code. See the [AI usage log](docs/AI_LOG.md), [source inventory](docs/SOURCE_REVIEW.md) and [engineering notes](docs/REBUILD.md) for the work on this edition.
+Maintained by Suyash. This edition began from a downloaded workspace without Git history. See [source and asset attribution](docs/PROVENANCE.md) for shared code and [AI usage](docs/AI_LOG.md) for development assistance.

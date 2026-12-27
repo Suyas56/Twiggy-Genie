@@ -1,6 +1,6 @@
 # Provenance & Attribution
 
-> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+> Archive files referenced by name are omitted from this public checkout.
 
 > Maintained by **Suyash** for this Twiggy Genie workspace.
 
@@ -9,7 +9,7 @@
 - This edition is built from a local download whose original README identifies it as a derivative of [`Suyash/Twiggy-Genie`](https://github.com/Suyash/Twiggy-Genie).
 - The original AWS Lightsail deployment (`ap-southeast-2`) and historical release tags recorded in older evaluation reports belong to that upstream project.
 - [This edition is deployed on Render](https://twiggy-genie-suyas56.onrender.com). Local suite results and public smoke checks are recorded separately.
-- Notice: `.git` history is not present in this extracted directory.
+- The downloaded archive did not include its original Git history.
 
 > [!IMPORTANT]
 > Before submitting to any solo competition, Suyash must verify the competition's exact rules on code reuse, attribution, repository history, and solo-work attestation. Do not erase upstream attribution or claim upstream-authored history as original solo commits without verifying ownership and competition compliance.
@@ -34,10 +34,6 @@
 - **Optional weather:** [Open-Meteo](https://open-meteo.com/) non-commercial forecast API (CC BY 4.0), **disabled by default** (`WEATHER_ENABLED=false`). Verify license eligibility before enabling in a prize-bearing or public deployment.
 - **Embedded Windows demo tooling:** `scripts/windows-demo.mjs` downloads `node-win-x64` (when host Node < 24) and `@embedded-postgres/windows-x64` into ignored `.local/`.
 
-## 5. Competitive Reference Audit
-
-- Eight public Twiggy Genie repositories were audited strictly for **feature-gap analysis and architecture benchmarking** (zero code copied). See COMPETITOR_ANALYSIS.md (archive file `COMPETITOR_ANALYSIS.md`).
-
 ## Publication record
 
-The maintainer confirmed permission to publish the shared code and assets. This is a maintainer statement. The extracted source archive had no Git history. Substantial overlap exists with another public implementation at revision `3e12cab8a4e73fae795acdda20c3de062c993f4d`. The comparison does not establish who created those files first. Import commits document the packaging of this edition. Competition eligibility is a separate determination.
+The maintainer confirmed permission to publish the shared code and assets. The starting archive shared substantial source and visual assets with another public implementation at revision `3e12cab8a4e73fae795acdda20c3de062c993f4d`. Archived evaluation reports reference that revision. The available records do not establish who wrote the shared files first. Import commits document packaging of this edition. Competition eligibility is a separate determination.

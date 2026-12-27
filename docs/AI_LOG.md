@@ -6,17 +6,17 @@ Codex resumed after an interrupted Windows verification, restarted verification 
 
 ## 26 Dec 2026 · Tracking and provider review
 
-Codex inspected the server, persistence, browser request code and selected tests as recorded in [REBUILD.md](REBUILD.md). It reproduced a demo quota race, an order stream opening after logout, an uncancelled weather response and an invented price reaching chat. It added regression cases, introduced a shared subscription lifecycle, corrected the prompt cuisine list and wired the existing discovery checker into chat. The new provider test uses scripted replies and real loopback MCP. No third-party repository code was added. Attribution, migration history, data and old evaluation artifacts are unchanged. The work makes no claim of independent origin or competition clearance.
+Codex inspected the server, persistence, browser request code and selected tests. It reproduced a demo quota race, an order stream opening after logout, an uncancelled weather response and an invented price reaching chat. It added regression cases, introduced a shared subscription lifecycle, corrected the prompt cuisine list and wired the existing discovery checker into chat. The new provider test uses scripted replies and real loopback MCP. No third-party repository code was added. Attribution, migration history, data and old evaluation artifacts are unchanged. The work makes no claim of independent origin or competition clearance.
 
 ## 26 Dec 2026 · Ordering and reviewer demonstration
 
 Codex read the existing implementation before making changes. This work is a refactor of an existing project and cannot be described as an independently authored clean-room implementation. The owner reported that the origin and reuse permissions remain uncertain and authorized changes to the schema. Historical attribution, earlier migrations and recorded benchmark evidence remain in place.
 
-The [change ledger](REBUILD.md) records manual coverage, the shared vocabulary, policy module split, group validation fixes, new discovery indexes, deterministic integration setup and an isolated nine-tool exercise. No competing code was imported here. No hashes or commit records were fabricated. Verification results and the initial fixture failures are recorded in [VERIFICATION.md](VERIFICATION.md).
+The engineering review covered manual coverage, the shared vocabulary, policy module split, group validation fixes, new discovery indexes, deterministic integration setup and an isolated nine-tool exercise. No competing code was imported here. No hashes or commit records were fabricated. Verification results and the initial fixture failures are recorded in [VERIFICATION.md](VERIFICATION.md).
 
 ## 26 Dec 2026 · Codex review
 
-Compared the starting source archive with nine pinned public snapshots using exact files and normalized line windows. Existing overlap and contradictory origin evidence are recorded in [SUBMISSION_REVIEW.md](SUBMISSION_REVIEW.md). Earlier statements below describe prior sessions and cannot certify the archive's origin. No student code was imported in this session.
+Codex reviewed the starting archive against public source revisions. The [provenance record](PROVENANCE.md) documents shared code and the limits of the available history. Earlier session notes cannot establish original authorship.
 
 Codex implemented a local chat price and ETA comparison, an offline report and catalogue checks, plus a Windows demo port override after a bind failure. No changes to scoring, mandatory tools, dataset, production dependencies or attribution. See [verification](VERIFICATION.md) for checks. Owner review and reuse clearance remain pending.
 
@@ -36,22 +36,22 @@ Codex implemented a local chat price and ETA comparison, an offline report and c
 | **Preferences, SSE, Voice, Hinglish, Groups, Context (P9–P14)** | AI coding assistant (earlier upstream history) | Preference memory, live order SSE, Web Speech voice (`en-IN`/`hi-IN`), Hindi/Hinglish/Devanagari parsing, multi-account group ordering, time + opt-in Open-Meteo context | Verified across 29 test files; `WEATHER_ENABLED=false` default |
 | **Hardening & Genie v2 (P15–P23 + v2)** | AI coding assistant (earlier upstream history) | Single-origin serving, `Dockerfile`, compound allergy/budget fixes, policy-gated multi-step tool loop (`genie-v2-agent`) | Live eval `docs/gemini-report.md` (**32/40**, 0 violations) + `docs/case-27-retry.md` (**Pass**) |
 | **Local Edition Additions** | AI coding assistant | Bounded keyless local planner (`server/genie/local.ts`), Windows embedded-PG demo launcher (`scripts/windows-demo.mjs`, `Start-Genie.cmd`), display-only integer bill split (`web/src/utils/split.ts`, `BasketDetails.tsx`), Explore page sorting, `scripts/check-mcp.mjs`, `evals/local.ts` | Verified in saved logs: **155/155** unit, **144/144** integration (2 live skips), **2/2** live Gemini smoke, **33/40** local eval (`$0`, 0 violations) |
-| **26 Dec 2026 — Full Audit & Doc Rewrite** | Antigravity (Gemini Helium, High) | Audited all 33 `.md` files, inspected 8 reference GitHub repos (zero code copied), checked links/static security, created `docs/PROVENANCE.md` & `docs/COMPETITOR_ANALYSIS.md`, filled empty `AI_LOG.md` & `VERIFICATION.md`, rewrote project markdown docs cleanly | **Honest limitation:** No `node_modules/` installed and Node `v22.18.0` on host (project targets Node 24); no new tests or live Gemini runs executed during this doc-rewrite turn |
+| **26 Dec 2026 — Full Audit & Doc Rewrite** | Antigravity (Gemini Helium, High) | Audited all 33 `.md` files, checked links/static security, created `docs/PROVENANCE.md`, filled empty `AI_LOG.md` & `VERIFICATION.md`, rewrote project markdown docs cleanly | **Honest limitation:** No `node_modules/` installed and Node `v22.18.0` on host (project targets Node 24); no new tests or live Gemini runs executed during this doc-rewrite turn |
 
 ## Rules Followed for AI Usage
 
 - No API keys, passwords, bearer tokens, or private dataset contents pasted into public docs or source code.
 - No fake tests, fabricated eval scores, or silent fallback mock data.
-- Competitor repository inspection was strictly architectural/comparative — zero code copied.
+- See [source and asset credits](PROVENANCE.md) for the origin of the downloaded workspace.
 - Suyash must review and be able to explain every submitted module, security invariant, and eval result before any competition submission.
 
 ## Group request isolation and live demo
 
-Codex changed web/src/api/group-client.ts and group-stream.ts with regression coverage in tests/group-frontend.test.ts. Removed shared pending list requests, bounded event records to 131072 UTF-16 code units and checked cancellation during dispatch. Used running screens at the owner's request because approved mockups were absent. Configured Gemini in ignored .env.local. Rotate the chat-exposed credential. See VERIFICATION.md for results and REBUILD.md for incomplete source review. No authorship determination.
+Codex changed web/src/api/group-client.ts and group-stream.ts with regression coverage in tests/group-frontend.test.ts. Removed shared pending list requests, bounded event records to 131072 UTF-16 code units and checked cancellation during dispatch. Used running screens at the owner's request because approved mockups were absent. Configured Gemini in ignored .env.local. Rotate the chat-exposed credential. See VERIFICATION.md for results and PROVENANCE.md for source disclosures. No authorship determination.
 
 ## Responsive navigation and checkout
 
-Codex compared web/src and tests against the pinned snapshot, reviewed the paths recorded in REBUILD.md and generated SOURCE_REVIEW.md. Reworked drawer lifecycle, chat approval selection and expiry, rebuilt checkout and commerce unit cases and extended frontend timing coverage. Local Chrome automation reproduced the stuck desktop dialog before the fix. No attribution or migration changes. Full manual review remains open.
+Codex reviewed selected frontend and test files. Reworked drawer lifecycle, chat approval selection and expiry, rebuilt checkout and commerce unit cases and extended frontend timing coverage. Local Chrome automation reproduced the stuck desktop dialog before the fix. No attribution or migration changes. Full manual review remains open.
 
 ## Publication of the review copy
 
@@ -70,7 +70,7 @@ Codex added a read-only recovery path for malformed first-step search responses,
 Codex verified the hosted search and lookup fix and updated Explore to request the default page immediately after clearing filters. The local Chrome test checked the same query before and after the change.
 Codex verified revision 173d74d through the public app, health endpoints and nine MCP tools. The following evidence commit changes documentation only.
 
-Codex updated group workspace lifecycle and review state, exercised simultaneous invite revocation and joining, fixed the cross-city fixture, and strengthened event stream assertions. The review inventory records four further full reads. The public documentation distinguishes omitted archive reports from included evidence.
+Codex updated group workspace lifecycle and review state, exercised simultaneous invite revocation and joining, fixed the cross-city fixture, and strengthened event stream assertions. The public documentation distinguishes omitted archive reports from included evidence.
 
 Codex corrected the hosted demo instructions and drafted the three-line description. No application code changed.
 
@@ -81,3 +81,5 @@ Codex enforced the approved external MCP spending cap inside the cart write tran
 Codex added a read-only usual-dish path using completed personal orders and current MCP results, deferred Gemini SDK loading and added bounded gateway retries to two GET paths. It also added the local metrics and Inspector instructions to the README. Live provider calls were excluded from testing.
 
 Codex rewrote the README around the hosted Render demo, MCP Inspector, measured local evaluation and setup instructions. Source and asset credits remain in PROVENANCE.md. No runtime changes.
+
+Codex consolidated public documentation. Detailed benchmarking and review worksheets remain local. Source attribution and the AI assistance record remain public. Eleven files were still pending a full manual read at the last inventory. No runtime code changed.

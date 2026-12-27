@@ -1,6 +1,6 @@
 # Testing & Evaluation Guide
 
-> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+> Archive files referenced by name are omitted from this public checkout.
 
 > **Owner / Maintainer:** Suyash  
 > For exact saved results and current-machine audit status, see [VERIFICATION.md](VERIFICATION.md). Raw outputs live in unit-results.txt (archive file `unit-results.txt`), integration-results.txt (archive file `integration-results.txt`), gemini-smoke.txt (archive file `gemini-smoke.txt`), local-eval.json (archive file `local-eval.json`), gemini-report.md (archive file `gemini-report.md`), and case-27-retry.md (archive file `case-27-retry.md`).
@@ -75,16 +75,9 @@ node scripts/check-mcp.mjs  # live SDK check while demo runs on 127.0.0.1:3197
 - **`evals/run.ts`** — Full live Gemini runner with fresh disposable schema per run, pacing, token/USD metering, violation taxonomy (`attempted` / `exposed` / `committed`), and manifest provenance.
 - **`evals/hinglish-live.ts`**, **`evals/real-world.ts`** — Targeted multilingual and real-world multi-turn suites.
 
-## 4. Recommended Additions (From Competitor Audit)
+## 4. Historical Evidence Reports
 
-See COMPETITOR_ANALYSIS.md (archive file `COMPETITOR_ANALYSIS.md`):
-- Add dedicated `tests/redteam.test.ts` covering all 8 injected descriptions, SQLi/XSS, CSRF, IDOR, replay, and allergen bypass probes.
-- Add 20 held-out adversarial multi-turn/Hinglish intents separate from official 40-case totals.
-- Add Case 20 prose dish-name grounding check (`"Pav Puri"` vs. `"Pav Bhaji"`) and Case 4 vague-query clarification test.
-
-## 5. Historical Evidence Reports
-
-Preserved unchanged under `evals/evidence/` (upstream checkpoints) and `docs/`:
+The following historical reports are kept in the local archive and are excluded from the public checkout.
 - `docs/gemini-report.md` (**32/40**, `0` violations) + `docs/case-27-retry.md` (**Pass**)
 - `evals/evidence/REPORT.md` (P6-E `30/40`), `RELEASE_REPORT.md` (P16-B `32/40`), `HINGLISH_REPORT.md` (`7/8`), `HINGLISH_H03_REGRESSION.md` (`H03` pass), `HINGLISH_RELEASE_REPORT.md` (`8/8`)
 

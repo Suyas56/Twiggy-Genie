@@ -1,6 +1,6 @@
 # Group Ordering Architecture
 
-> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+> Archive files referenced by name are omitted from this public checkout.
 
 > **Owner / Maintainer:** Suyash | **Status:** Fully implemented locally (database, REST API, SSE, and React UI).  
 > Implemented across `prisma/migrations/20261222130000–150000_*`, `shared/group.ts`, `server/group/{service,basket,checkout,events,menu,transaction}.ts`, and `web/src/components/groups/*`.

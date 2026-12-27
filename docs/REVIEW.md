@@ -1,6 +1,6 @@
 # Twiggy Genie — Reviewer & Demo Guide
 
-> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+> Archive files referenced by name are omitted from this public checkout.
 
 > **Owner / Maintainer:** Suyash
 
@@ -14,7 +14,7 @@ Next, improve suggestions when a city has no matching dish and retest those case
 
 [Open Twiggy Genie](https://twiggy-genie-suyas56.onrender.com) and choose **Try Genie — Demo account**. Allow a minute for the free service to wake up. Ask for a vegetarian Mysore Masala Dosa under INR 300 without peanuts. Expand **Genie's Activity**, inspect the matched restaurant and review the basket before confirming. Orders are simulated.
 
-The [verification log](VERIFICATION.md#group-checkout-refresh) separates hosted checks from local results. The keyless evaluation passed 33 of 40 cases. Seven had no matching dish in the requested city and still count as misses. See [source provenance](PROVENANCE.md) and the [review inventory](SOURCE_REVIEW.md) for shared code and pending reads.
+The [verification log](VERIFICATION.md#group-checkout-refresh) separates hosted checks from local results. The keyless evaluation passed 33 of 40 cases. Seven had no matching dish in the requested city and still count as misses. See [source provenance](PROVENANCE.md) for attribution and [AI usage](AI_LOG.md) for review scope.
 
 ## Automated demonstration
 
@@ -30,7 +30,7 @@ The [demonstration](../evals/reviewer.ts) listens on a temporary loopback port. 
 | 4 | At ₹2,176 the first approval creates no order. The second creates one. Another user cannot approve it, and replay creates no duplicate. |
 | 5 | Only the buyer can track the order. The buyer cancels before dispatch. The test schema is removed. |
 
-This demonstration is separate from the 40 supplied tasks. See the [source review](SUBMISSION_REVIEW.md) before making an authorship claim.
+This demonstration is separate from the 40 supplied tasks. See [provenance](PROVENANCE.md) for the scope of this edition.
 
 ## Reproduce the local results
 

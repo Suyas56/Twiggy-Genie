@@ -118,3 +118,7 @@ Requires **account** session cookie (`authenticateAccount`). Writes enforce CSRF
 ## 6. Stable Error Codes
 
 `UNAUTHENTICATED` (401), `FORBIDDEN` / `CSRF_REJECTED` (403), `NOT_FOUND` (404), `INVALID_INPUT` (400), `OUTSIDE_CITY` / `MENU_MISMATCH` / `DIET_CONFLICT` / `ALLERGEN_CONFLICT` / `ALLERGEN_UNKNOWN` / `BUDGET_EXCEEDED` / `ADDRESS_REQUIRED` / `NEEDS_ATTENTION` (422), `CLOSED` / `CART_CONFLICT` / `EMPTY_CART` / `PREVIEW_EXPIRED` / `PREVIEW_STALE` / `PREVIEW_USED` / `CANNOT_CANCEL` / `GROUP_CLOSED` / `GROUP_FULL` / `GROUP_LIMIT_REACHED` / `HOST_CANNOT_LEAVE` / `REVISION_CONFLICT` / `TURN_IN_PROGRESS` / `MESSAGE_CONFLICT` / `REGISTRATION_FAILED` (409), `RATE_LIMITED` (429), `CHAT_BUSY` / `STREAM_BUSY` / `SERVICE_UNAVAILABLE` (503).
+
+## External MCP spending limits
+
+External MCP clients can set a first cart limit or tighten it. An add that attempts to raise the saved or active cap returns BUDGET_EXCEEDED without a cart change. Search and menu results respect the saved ceiling. Clearing the basket restores the saved default. Use the authenticated app to change a spending limit.

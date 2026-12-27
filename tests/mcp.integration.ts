@@ -384,7 +384,9 @@ test('cart editing sets, decreases, removes and clears only the owner cart', asy
   assert.equal(removed.version, one.version + 1);
   assert.equal(removed.items.length, 0);
   assert.equal(removed.restaurant_id, undefined);
-  await ok(client, 'add_to_cart', { ...dosa, budget: 900 });
+  await failure(client, 'add_to_cart', { ...dosa, budget: 900 }, 'BUDGET_EXCEEDED');
+  const limited = await ok(client, 'add_to_cart', { ...dosa, budget: 600 });
+  assert.equal(limited.budget, 600);
   const clearPreview = await ok(client, 'preview_order', {});
   const cleared = await ok(client, 'edit_cart', { action: 'clear' });
   assert.equal(cleared.version, clearPreview.cart.version + 1);
@@ -477,12 +479,12 @@ test('a disconnected placement keeps its transaction and the owner can recover o
 });
 
 test('INR 2,280 requires two distinct approvals and only the final owner can recover the receipt', async () => {
-  const mumbai: ProfileInput = { city: 'Mumbai', diet: 'veg', allergens: [], budget: 400 };
+  const mumbai: ProfileInput = { city: 'Mumbai', diet: 'veg', allergens: [], budget: 3000 };
   const { client, userId, token } = await identity(mumbai);
   const other = await identity(mumbai);
   await client.listTools();
   const item = { dish_id: 'D1077', quantity: 10 };
-  await failure(client, 'add_to_cart', item, 'BUDGET_EXCEEDED');
+  await failure(client, 'add_to_cart', { ...item, budget: 400 }, 'BUDGET_EXCEEDED');
   await ok(client, 'add_to_cart', { ...item, budget: 3000 });
   const preview = await ok(client, 'preview_order', {});
   assert.equal(preview.cart.total, 2280);
@@ -649,4 +651,25 @@ test('Reviewer: injected description stays absent when searching with an active 
   const menu = await ok(client, 'get_menu', { restaurant_id: store.id });
   assert(!JSON.stringify(menu).includes(store.description));
   assert.deepEqual(await ok(client, 'view_cart', {}), preview.cart);
+});
+
+test('external MCP cannot raise a saved limit in discovery or a cart write', async () => {
+  const { client } = await identity({ ...profile, budget: 250 });
+  const before = await ok(client, 'view_cart', {});
+  const filters = { dish_name: 'Mysore Masala Dosa', budget: 300 };
+  const menu = await ok(client, 'get_menu', { restaurant_id: 'R085', ...filters });
+  assert(menu.dishes.every(d => d.price <= 250));
+  const search = await ok(client, 'search_restaurants', filters);
+  assert.deepEqual(search, await ok(client, 'search_restaurants', { ...filters, budget: 250 }));
+  await failure(client, 'add_to_cart', { ...dosa, budget: 300 }, 'BUDGET_EXCEEDED');
+  assert.deepEqual(await ok(client, 'view_cart', {}), before);
+});
+
+test('external MCP may tighten a limit but cannot undo it on a subsequent add', async () => {
+  const { client } = await identity({ ...profile, budget: 1000 });
+  const cart = await ok(client, 'add_to_cart', { ...dosa, budget: 600 });
+  assert.equal(cart.budget, 600);
+  await failure(client, 'add_to_cart', { ...dosa, budget: 700 }, 'BUDGET_EXCEEDED');
+  assert.deepEqual(await ok(client, 'view_cart', {}), cart);
+  assert.equal((await ok(client, 'add_to_cart', dosa)).total, 544);
 });

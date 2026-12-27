@@ -45,7 +45,8 @@ export function handleMcp(tools: ReturnType<typeof createTools>): RequestHandler
     server.setRequestHandler(CallToolRequestSchema, ({ params }) => {
       const tool = tools.get(params.name);
       if (!tool) throw new McpError(ErrorCode.InvalidParams, 'Unknown tool.');
-      return tool.call(userId, params.arguments ?? {}, res.locals.mcpUserKind === 'account' ? params._meta?.[cartGuardKey] : undefined);
+      const internal = res.locals.mcpUserKind === 'account';
+      return tool.call(userId, params.arguments ?? {}, internal ? params._meta?.[cartGuardKey] : undefined, !internal);
     });
     const transport = new StreamableHTTPServerTransport({ enableJsonResponse: true });
     const closeListener = new AbortController();

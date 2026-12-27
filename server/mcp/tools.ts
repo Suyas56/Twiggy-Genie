@@ -12,14 +12,14 @@ import { toolFailure, toolResult } from './results.ts';
 
 type RegisteredTool = {
   definition: Tool;
-  call: (userId: string, args: unknown, guard: unknown) => Promise<CallToolResult>;
+  call: (userId: string, args: unknown, guard: unknown, external?: boolean) => Promise<CallToolResult>;
 };
 
 function registerTool<Input extends z.ZodType, Output extends Record<string, unknown>>(
   name: McpToolName,
   schemas: { input: Input; output: z.ZodType<Output> },
   description: string,
-  execute: (userId: string, args: z.output<Input>, guard?: CartGuard) => Promise<unknown>
+  execute: (userId: string, args: z.output<Input>, guard: CartGuard | undefined, external: boolean) => Promise<unknown>
 ): RegisteredTool {
   const { input, output } = schemas;
   return {
@@ -30,9 +30,9 @@ function registerTool<Input extends z.ZodType, Output extends Record<string, unk
         ...z.toJSONSchema(z.union([output, mcpToolError]), { target: 'draft-07' }), type: 'object'
       }
     }),
-    async call(userId, args, guard) {
+    async call(userId, args, guard, external = true) {
       try {
-        const result = await execute(userId, input.parse(args), cartGuard.optional().parse(guard));
+        const result = await execute(userId, input.parse(args), cartGuard.optional().parse(guard), external);
         const validated = output.safeParse(result);
         if (!validated.success) return toolFailure(undefined);
         return toolResult(validated.data);
@@ -47,13 +47,13 @@ export function createTools(db: PrismaClient, clock: Clock) {
   const tools = [
     registerTool('search_restaurants', mcpTools.search_restaurants,
       'Find open restaurants and eligible dishes in your saved city. All filters are optional: city, name, cuisine, dish, query, diet, allergens, budget, price, rating, ETA, distance and spice. Extra dietary and allergen filters narrow saved restrictions. Use page and limit for ranked results. An empty list means no match.',
-      (userId, args) => searchRestaurants(db, userId, args)),
+      (userId, args, _, external) => searchRestaurants(db, userId, args, external)),
     registerTool('get_menu', mcpTools.get_menu,
       'Read the eligible menu for a required restaurant_id. Optionally narrow by the same filters as search, excluding pagination. Closed or out-of-city restaurants are rejected. Keep distinct dish IDs even when names match.',
-      (userId, { restaurant_id, ...filters }) => getMenu(db, userId, restaurant_id, filters)),
+      (userId, { restaurant_id, ...filters }, _, external) => getMenu(db, userId, restaurant_id, filters, external)),
     registerTool('add_to_cart', mcpTools.add_to_cart,
-      'Add a positive quantity to the existing cart line for the required dish_id. Optional restaurant_id must match the dish. Set the optional whole-cart INR budget only with user consent. The server calculates prices and rejects policy conflicts and cross-restaurant additions.',
-      (userId, args, guard) => addItem(db, userId, args, guard)),
+      'Add a positive quantity to the existing cart line for the required dish_id. Optional restaurant_id must match the dish. External clients may set an initial whole-cart INR limit or tighten it. They cannot raise the saved or active limit. The server calculates prices and rejects policy conflicts and cross-restaurant additions.',
+      (userId, args, guard, external) => addItem(db, userId, args, guard, external)),
     registerTool('view_cart', mcpTools.view_cart,
       'Read your current cart, including quantities, prices, total, budget and warnings. Takes no arguments and returns an empty cart when there are no items.',
       userId => viewCart(db, userId)),

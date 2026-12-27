@@ -85,4 +85,4 @@ Ask for two saffron moon dumplings with a total budget of INR 300. When there is
 
 For the checkout walkthrough, explain why a rejected edit preserves approval but clearing and rebuilding an identical basket invalidates it. The first leaves the revision unchanged. The second changes the revision even though the final price matches. See [checkout](../server/commerce/checkout.ts) and the [MCP scenarios](../tests/mcp.integration.ts).
 
-An external MCP client can set a new whole-cart budget on add. The client must obtain the user's consent. Chat separately checks user intent. A saved budget is a default under this contract.
+External MCP clients can set a first cart limit or tighten it. An add that attempts to raise the saved or active cap returns BUDGET_EXCEEDED without a cart change. Search and menu results respect the saved ceiling. Clearing the basket restores the saved default. Use the authenticated app to change a spending limit.

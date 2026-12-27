@@ -82,10 +82,11 @@ async function readProfile(db: PrismaClient, userId: string) {
   return profile;
 }
 
-export async function searchRestaurants(db: PrismaClient, userId: string, input: unknown) {
+export async function searchRestaurants(db: PrismaClient, userId: string, input: unknown, external = false) {
   const filters = searchQuery.parse(input);
   const { page, limit } = filters;
   const profile = await readProfile(db, userId);
+  if (external && profile.budget != null && filters.budget !== undefined) filters.budget = Math.min(profile.budget, filters.budget);
   const city = filters.city ?? profile.city;
   if (city !== profile.city) return { restaurants: [], page, limit, total: 0 };
   const candidates = await db.restaurant.findMany({
@@ -110,10 +111,11 @@ export async function searchRestaurants(db: PrismaClient, userId: string, input:
   return { restaurants: matches.slice((page - 1) * limit, page * limit), page, limit, total: matches.length };
 }
 
-export async function getMenu(db: PrismaClient, userId: string, id: unknown, input: unknown) {
+export async function getMenu(db: PrismaClient, userId: string, id: unknown, input: unknown, external = false) {
   const restaurant_id = restaurantId.parse(id);
   const filters = menuQuery.parse(input);
   const profile = await readProfile(db, userId);
+  if (external && profile.budget != null && filters.budget !== undefined) filters.budget = Math.min(profile.budget, filters.budget);
   const restaurant = await db.restaurant.findUnique({
     where: { id: restaurant_id }, select: restaurantFields
   });

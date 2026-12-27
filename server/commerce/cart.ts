@@ -14,7 +14,7 @@ const policyErrors = {
   DIET_CONFLICT: 'Dish conflicts with your saved diet.',
   ALLERGEN_UNKNOWN: 'Dish or profile contains an unrecognized allergen label.',
   ALLERGEN_CONFLICT: 'Dish contains a listed allergen you avoid.',
-  BUDGET_EXCEEDED: 'Cart exceeds the shopping budget. Reduce the quantity or supply an explicit budget.'
+  BUDGET_EXCEEDED: 'Cart exceeds the shopping budget. Reduce the quantity or review your spending limit in the app.'
 };
 
 type CartLine = { dish: Dish, quantity: number };
@@ -82,7 +82,7 @@ export function viewCart(db: PrismaClient, userId: string) {
   });
 }
 
-export function addItem(db: PrismaClient, userId: string, input: unknown, guard?: CartGuard) {
+export function addItem(db: PrismaClient, userId: string, input: unknown, guard?: CartGuard, external = false) {
   const { dish_id, restaurant_id, quantity, budget } = addCartItem.parse(input);
   return withUserWrite(db, userId, async tx => {
     const state = await readCartState(tx, userId);
@@ -108,6 +108,10 @@ export function addItem(db: PrismaClient, userId: string, input: unknown, guard?
       { dish, quantity: nextQuantity }, ...lines.filter(item => item.dish_id !== dish_id)
     ];
     ensureOrderable(profile, restaurant, next, override);
+    // Compare under the same per-user write lock as the cart update.
+    if (external && override !== null && override > Math.min(profile.budget ?? Infinity, cart?.budget_override ?? Infinity)) {
+      throw new ApiError(422, 'BUDGET_EXCEEDED', 'External clients cannot increase a saved or active budget.');
+    }
     enforceTask(next, guard);
 
     const updated = await tx.cart.upsert({

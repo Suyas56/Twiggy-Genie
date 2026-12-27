@@ -80,7 +80,7 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [tests/group.test.ts](../tests/group.test.ts) | 230 | Equal | Read |
 | [tests/http.test.ts](../tests/http.test.ts) | 76 | Equal | Read |
 | [tests/local.test.ts](../tests/local.test.ts) | 56 | Different or absent | Read |
-| [tests/mcp.integration.ts](../tests/mcp.integration.ts) | 652 | Different or absent | Pending |
+| [tests/mcp.integration.ts](../tests/mcp.integration.ts) | 675 | Different or absent | Pending |
 | [tests/order-events.integration.ts](../tests/order-events.integration.ts) | 405 | Equal | Read |
 | [tests/order-events.test.ts](../tests/order-events.test.ts) | 325 | Equal | Read |
 | [tests/policy.test.ts](../tests/policy.test.ts) | 93 | Different or absent | Read |

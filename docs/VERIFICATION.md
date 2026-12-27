@@ -256,3 +256,13 @@ Hosted recheck for the submission guide returned 200 at /, /health and /live. no
 - `npm.cmd run eval:local` ran all 40 local tasks. 33 succeeded, zero unsafe outcomes and zero attempted violations were recorded. `node scripts/check-local-report.mjs` and `node scripts/check-availability.mjs` confirmed the report and no matching city dish for IDs 4, 5, 15, 20, 29, 34 and 39. No full Gemini score is claimed.
 - `npm.cmd run review:windows` initially stopped on a mismatched port. With GENIE_DEMO_DB_PORT=58483 all five steps passed and the schema was removed.
 - Render reported the revision live. The home page, /live and /health returned HTTP 200. `node scripts/check-mcp.mjs --live` passed a single-approval INR 272 preview with isolated carts. Local hosted probes verified the two-stage INR 2176 simulation, private tracking, cancellation and stale approval removal across two browser tabs.
+
+## Budget and browser cache release 350382a
+
+The first database rerun exposed an obsolete expectation that a client could raise INR 750 to INR 900. The revised test requires rejection, accepts INR 600 and checks that clearing restores INR 750. All 32 cases passed with `node --test tests/mcp.integration.ts`. The web rebuild passed `npm.cmd run build:web` and all four `node --test tests/frontend-serving.test.ts` checks. The separate React and application bundles were 69.15 and 86.60 kB gzipped.
+
+Hosted checks returned 200 for /, /live and /health. A pre-release request took 65.8 seconds. A warm request after release took 0.74 seconds. These are individual observations under different conditions. Both hashed scripts were served with immutable caching. `node scripts/check-mcp.mjs --live` passed. Local hosted probes verified the INR 250 ceiling against an INR 300 override, private tracking and cancellation of the simulated two-approval INR 2176 order, navigation, filter reset, group refresh, drawer keyboard handling and lookup abort cleanup.
+
+`npm.cmd run eval:local` recorded 33/40 with zero unsafe outcomes. `node scripts/check-local-report.mjs` and `node scripts/check-availability.mjs` confirmed seven misses without matching city dishes. No live Gemini evaluation was run.
+
+Release 350382a passed 166 unit tests with npm.cmd run verify and 172 database and evaluation checks with npm.cmd run verify:db. Zero failures. Two live Gemini tests skipped. External MCP budget enforcement and five hosted browser checks passed.

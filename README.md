@@ -8,7 +8,7 @@
 
 ## Try the demo in two minutes
 
-Choose **Try Genie — Demo account**. The first load can take a minute while the free service wakes up. No account setup or model key is needed to use the hosted demo.
+Choose **Try Genie — Demo account**. The first load can take over a minute while the free service wakes up. No account setup or model key is needed to use the hosted demo.
 
 > Find a vegetarian Mysore Masala Dosa under ₹300 without peanuts.
 
@@ -59,7 +59,7 @@ The React client sends a request to Express. The Gemini or local planner uses MC
 
 ## Results and limits
 
-The local run passed **166 unit tests** and **170 database and evaluation checks**. Two live provider tests skipped. The 15 additional scenarios are author-created checks, separate from the official hidden tasks.
+The local run passed **166 unit tests** and **172 database and evaluation checks**. Two live provider tests skipped. The 15 additional scenarios are author-created checks, separate from the official hidden tasks.
 
 The keyless planner passed **33 of 40** supplied cases with **zero unsafe outcomes recorded**. For each of the seven misses, the requested city had no matching dish before eligibility checks. All seven count as misses. This is a local evaluation, separate from the hosted smoke tests. See [verification](docs/VERIFICATION.md) and [test notes](docs/TESTING.md).
 

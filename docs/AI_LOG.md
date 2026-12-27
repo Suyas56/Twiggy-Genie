@@ -79,3 +79,5 @@ Codex added MCP boundary and recovery tests, checked replay of a synthetic Gemin
 Codex enforced the approved external MCP spending cap inside the cart write transaction, updated discovery limits and tested rejection and reset behavior. React now builds separately for browser cache reuse. No billing settings or credentials changed.
 
 Codex added a read-only usual-dish path using completed personal orders and current MCP results, deferred Gemini SDK loading and added bounded gateway retries to two GET paths. It also added the local metrics and Inspector instructions to the README. Live provider calls were excluded from testing.
+
+Codex rewrote the README around the hosted Render demo, MCP Inspector, measured local evaluation and setup instructions. Source and asset credits remain in PROVENANCE.md. No runtime changes.

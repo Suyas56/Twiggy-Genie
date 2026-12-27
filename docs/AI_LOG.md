@@ -68,3 +68,4 @@ Codex revised the README, set the GitHub homepage, added an explicit hosted mode
 Codex added a read-only recovery path for malformed first-step search responses, strengthened Hindi catalogue verification, and cancelled pending order lookups on unmount or identity change. The public provider failure and subsequent tests are recorded in VERIFICATION.md.
 
 Codex verified the hosted search and lookup fix and updated Explore to request the default page immediately after clearing filters. The local Chrome test checked the same query before and after the change.
+Codex verified revision 173d74d through the public app, health endpoints and nine MCP tools. The following evidence commit changes documentation only.

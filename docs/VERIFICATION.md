@@ -216,3 +216,17 @@ The hosted browser received PROVIDER_INVALID_RESPONSE on a discovery request. A 
 ## Explore and hosted recovery
 
 At 1d9fd78, the hosted checkout lookup probe observed net::ERR_ABORTED when navigating away. The browser returned a ₹272 suggestion with one matching search step and no document overflow at 1440 and 390 pixels. The local Explore probe reproduced a stale empty list after clearing a search. After the change, `npm.cmd run build:web` completed in 15.33s with a 547.41 kB chunk warning and `node .local/ui-check/explore.cjs` restored ten restaurants after clearing a zero-result filter.
+
+## Hosted revision 173d74d
+
+Render reported live. The root served index-DmsW1bpI.js. GET /, /live and /health returned HTTP 200. The final `npm.cmd test` passed 166, failed 0 and skipped 0. `node scripts/check-mcp.mjs --live` verified a ₹272 preview and account isolation. The separate local release probe `node .local/live-checkout.mjs` exercised all nine public tools, including two approvals on a simulated ₹2,176 order, denial of foreign tracking and successful cancellation.
+
+Local Chrome probes ran with `node .local/ui-check/<name>.cjs https://twiggy-genie-suyas56.onrender.com`. Each command exited 0. The scripts use synthetic clients and remain outside the submission.
+
+| Probe | Result |
+| --- | --- |
+| explore | Clear filters restored 10 restaurants |
+| lookup | net::ERR_ABORTED on navigation. Reopened form was empty and enabled |
+| group-filter | Empty selection disabled. Sweet Corner 85 selected after filtering. Excess budget blocked |
+| hosted-activity | ₹272 Mysore Masala Dosa, one matched restaurant. Document widths 1440 and 390 |
+| live-nav and live-drawers | Five views with zero page errors. Escape, resize, focus and reopen checks passed |

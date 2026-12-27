@@ -61,7 +61,7 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [tests/chat.integration.ts](../tests/chat.integration.ts) | 1060 | Different or absent | Pending |
 | [tests/checkout.test.ts](../tests/checkout.test.ts) | 50 | Different or absent | Read |
 | [tests/commerce.test.ts](../tests/commerce.test.ts) | 63 | Different or absent | Read |
-| [tests/context.integration.ts](../tests/context.integration.ts) | 306 | Equal | Pending |
+| [tests/context.integration.ts](../tests/context.integration.ts) | 306 | Equal | Read |
 | [tests/context.test.ts](../tests/context.test.ts) | 406 | Different or absent | Read |
 | [tests/frontend-serving.test.ts](../tests/frontend-serving.test.ts) | 215 | Equal | Read |
 | [tests/frontend.test.ts](../tests/frontend.test.ts) | 129 | Different or absent | Read |
@@ -69,7 +69,7 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [tests/genie-hinglish.test.ts](../tests/genie-hinglish.test.ts) | 511 | Equal | Pending |
 | [tests/genie-intent.integration.ts](../tests/genie-intent.integration.ts) | 376 | Different or absent | Read |
 | [tests/genie-intent.test.ts](../tests/genie-intent.test.ts) | 426 | Equal | Pending |
-| [tests/genie-language.test.ts](../tests/genie-language.test.ts) | 231 | Equal | Pending |
+| [tests/genie-language.test.ts](../tests/genie-language.test.ts) | 231 | Equal | Read |
 | [tests/genie-preferences.test.ts](../tests/genie-preferences.test.ts) | 46 | Equal | Read |
 | [tests/genie-provider.test.ts](../tests/genie-provider.test.ts) | 140 | Equal | Read |
 | [tests/genie.integration.ts](../tests/genie.integration.ts) | 889 | Different or absent | Pending |

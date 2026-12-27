@@ -6,6 +6,14 @@ const proxy = { '/api': apiTarget, '/health': apiTarget };
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep framework code cacheable across application-only releases.
+        manualChunks: { react: ['react', 'react-dom/client', 'react/jsx-runtime'] },
+      },
+    },
+  },
   server: {
     port: 5173,
     strictPort: true,

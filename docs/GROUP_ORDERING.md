@@ -1,5 +1,7 @@
 # Group Ordering Architecture
 
+> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+
 > **Owner / Maintainer:** Suyash | **Status:** Fully implemented locally (database, REST API, SSE, and React UI).  
 > Implemented across `prisma/migrations/20261222130000–150000_*`, `shared/group.ts`, `server/group/{service,basket,checkout,events,menu,transaction}.ts`, and `web/src/components/groups/*`.
 
@@ -47,4 +49,4 @@
 
 ## 5. Automated Verification
 
-Covered by `tests/group.test.ts`, `tests/group-frontend.test.ts`, `tests/group.integration.ts`, `tests/group-basket.integration.ts`, and `tests/group-checkout.integration.ts` (all passing in saved [integration-results.txt](integration-results.txt) and [unit-results.txt](unit-results.txt)).
+Covered by `tests/group.test.ts`, `tests/group-frontend.test.ts`, `tests/group.integration.ts`, `tests/group-basket.integration.ts`, and `tests/group-checkout.integration.ts` (all passing in saved integration-results.txt (archive file `integration-results.txt`) and unit-results.txt (archive file `unit-results.txt`)).

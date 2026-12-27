@@ -1,5 +1,7 @@
 # Provenance & Attribution
 
+> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+
 > Maintained by **Suyash** for this Twiggy Genie workspace.
 
 ## 1. Repository Origin
@@ -34,7 +36,7 @@
 
 ## 5. Competitive Reference Audit
 
-- Eight public Twiggy Genie repositories were audited strictly for **feature-gap analysis and architecture benchmarking** (zero code copied). See [COMPETITOR_ANALYSIS.md](COMPETITOR_ANALYSIS.md).
+- Eight public Twiggy Genie repositories were audited strictly for **feature-gap analysis and architecture benchmarking** (zero code copied). See COMPETITOR_ANALYSIS.md (archive file `COMPETITOR_ANALYSIS.md`).
 
 ## Publication record
 

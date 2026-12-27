@@ -70,3 +70,5 @@ Source reads include ChatComposer, BasketPanel, DeliveryCelebration, OrdersView,
 
 Reviewed AuthView and PreferencesView signup, profile validation and account actions, plus ChatMessage actions, address recovery and approval state. Reviewed ExploreView filter submission, menus and cancellation. The Clear filters action now fetches the default results without relying on a pending React state update. The current inventory records 17 pending manual reads.
 Additional full reads covered context.integration.ts and genie-language.test.ts. Checked synthetic weather outages, authentication and scope of restrictions in mixed allergy and spending requests. The inventory lists 15 files pending a full source read.
+
+Read GroupWorkspace.tsx, group-basket.integration.ts, group.integration.ts and group-checkout.integration.ts in full. Scoped group state to the signed-in user and group, cancelled outdated reads and cleared approvals superseded by a new revision. The two-tab Chrome reproduction failed before this change and passed locally afterwards. Eleven files remain pending. Same-path normalized whole-file matches remain in 27 of 53 frontend files and 14 of 30 tests.

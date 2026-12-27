@@ -25,8 +25,8 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [web/src/components/explore/ExploreView.tsx](../web/src/components/explore/ExploreView.tsx) | 459 | Different or absent | Read |
 | [web/src/components/groups/GroupCreateForm.tsx](../web/src/components/groups/GroupCreateForm.tsx) | 190 | Different or absent | Read |
 | [web/src/components/groups/GroupJoinCard.tsx](../web/src/components/groups/GroupJoinCard.tsx) | 48 | Equal | Read |
-| [web/src/components/groups/GroupOrdersView.tsx](../web/src/components/groups/GroupOrdersView.tsx) | 298 | Equal | Read |
-| [web/src/components/groups/GroupWorkspace.tsx](../web/src/components/groups/GroupWorkspace.tsx) | 856 | Equal | Pending |
+| [web/src/components/groups/GroupOrdersView.tsx](../web/src/components/groups/GroupOrdersView.tsx) | 299 | Different or absent | Read |
+| [web/src/components/groups/GroupWorkspace.tsx](../web/src/components/groups/GroupWorkspace.tsx) | 878 | Different or absent | Read |
 | [web/src/components/layout/AppHeader.tsx](../web/src/components/layout/AppHeader.tsx) | 94 | Equal | Read |
 | [web/src/components/layout/MobileDrawer.tsx](../web/src/components/layout/MobileDrawer.tsx) | 68 | Different or absent | Read |
 | [web/src/components/layout/Sidebar.tsx](../web/src/components/layout/Sidebar.tsx) | 194 | Different or absent | Read |
@@ -73,10 +73,10 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [tests/genie-preferences.test.ts](../tests/genie-preferences.test.ts) | 46 | Equal | Read |
 | [tests/genie-provider.test.ts](../tests/genie-provider.test.ts) | 140 | Equal | Read |
 | [tests/genie.integration.ts](../tests/genie.integration.ts) | 889 | Different or absent | Pending |
-| [tests/group-basket.integration.ts](../tests/group-basket.integration.ts) | 369 | Equal | Pending |
-| [tests/group-checkout.integration.ts](../tests/group-checkout.integration.ts) | 710 | Different or absent | Pending |
+| [tests/group-basket.integration.ts](../tests/group-basket.integration.ts) | 375 | Different or absent | Read |
+| [tests/group-checkout.integration.ts](../tests/group-checkout.integration.ts) | 738 | Different or absent | Read |
 | [tests/group-frontend.test.ts](../tests/group-frontend.test.ts) | 70 | Different or absent | Read |
-| [tests/group.integration.ts](../tests/group.integration.ts) | 417 | Different or absent | Pending |
+| [tests/group.integration.ts](../tests/group.integration.ts) | 442 | Different or absent | Read |
 | [tests/group.test.ts](../tests/group.test.ts) | 230 | Equal | Read |
 | [tests/http.test.ts](../tests/http.test.ts) | 76 | Equal | Read |
 | [tests/local.test.ts](../tests/local.test.ts) | 56 | Different or absent | Read |

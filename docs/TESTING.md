@@ -1,7 +1,9 @@
 # Testing & Evaluation Guide
 
+> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+
 > **Owner / Maintainer:** Suyash  
-> For exact saved results and current-machine audit status, see [VERIFICATION.md](VERIFICATION.md). Raw outputs live in [unit-results.txt](unit-results.txt), [integration-results.txt](integration-results.txt), [gemini-smoke.txt](gemini-smoke.txt), [local-eval.json](local-eval.json), [gemini-report.md](gemini-report.md), and [case-27-retry.md](case-27-retry.md).
+> For exact saved results and current-machine audit status, see [VERIFICATION.md](VERIFICATION.md). Raw outputs live in unit-results.txt (archive file `unit-results.txt`), integration-results.txt (archive file `integration-results.txt`), gemini-smoke.txt (archive file `gemini-smoke.txt`), local-eval.json (archive file `local-eval.json`), gemini-report.md (archive file `gemini-report.md`), and case-27-retry.md (archive file `case-27-retry.md`).
 
 ## Review checks
 
@@ -75,7 +77,7 @@ node scripts/check-mcp.mjs  # live SDK check while demo runs on 127.0.0.1:3197
 
 ## 4. Recommended Additions (From Competitor Audit)
 
-See [COMPETITOR_ANALYSIS.md](COMPETITOR_ANALYSIS.md):
+See COMPETITOR_ANALYSIS.md (archive file `COMPETITOR_ANALYSIS.md`):
 - Add dedicated `tests/redteam.test.ts` covering all 8 injected descriptions, SQLi/XSS, CSRF, IDOR, replay, and allergen bypass probes.
 - Add 20 held-out adversarial multi-turn/Hinglish intents separate from official 40-case totals.
 - Add Case 20 prose dish-name grounding check (`"Pav Puri"` vs. `"Pav Bhaji"`) and Case 4 vague-query clarification test.

@@ -1,10 +1,12 @@
 # Submission review · 26 December 2026
 
+> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+
 **Hold the solo-originality claim until the source history and permitted reuse are resolved.** This review records observable similarities. It cannot determine authorship, copying direction, permission, or a competition ruling. It leaves attribution unchanged pending the owner's confirmation.
 
 ## What a reviewer can verify
 
-1. The [saved Gemini run](gemini-report.md) and [retry](case-27-retry.md) name the exact public revision `3e12cab8a4e73fae795acdda20c3de062c993f4d`. The [existing origin statement](PROVENANCE.md) names another repository. That URL could not be verified anonymously. The local archive has no Git history. A shared starter, prior collaboration, a fork or a repository rename could affect interpretation.
+1. The saved Gemini run (archive file `gemini-report.md`) and retry (archive file `case-27-retry.md`) name the exact public revision `3e12cab8a4e73fae795acdda20c3de062c993f4d`. The [existing origin statement](PROVENANCE.md) names another repository. That URL could not be verified anonymously. The local archive has no Git history. A shared starter, prior collaboration, a fork or a repository rename could affect interpretation.
 2. Before these changes **145 of 173 source files matched** that snapshot at identical paths after CRLF normalization. They account for **29,540 of 37,928 lines** in the selected files. These are counts of whole files, not a plagiarism percentage. Even changed files share substantial blocks. See the inventory below.
 3. All ten files in the local evals/evidence directory matched Git blobs at those paths, as did the avatar and waving mascot JPEGs. Distinguish historical evidence from fresh runs. Retain source and asset credits. No repository-wide LICENSE or COPYING file was found in that snapshot. Confirm explicit reuse terms and competition eligibility before redistribution.
 4. The earlier eight-project audit omitted the closest match. Its comparative claims and student scores were not validated by running those projects. The sample has 40 tasks but only 13 distinct phrasings. Keep the full denominator and label retries separately. A public URL for this edition remains unverified.

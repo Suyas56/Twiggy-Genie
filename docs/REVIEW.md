@@ -1,5 +1,7 @@
 # Twiggy Genie — Reviewer & Demo Guide
 
+> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+
 > **Owner / Maintainer:** Suyash
 
 ## Three-Line Description
@@ -63,7 +65,7 @@ For a code walkthrough, open [the shared stream lifecycle](../server/streams/sub
 | Guardrails & prompt-injection allowlist | `server/domain/ordering/`, `shared/allergens.ts`, `server/genie/shopping.ts`, `tests/policy.test.ts` |
 | Group ordering & privacy masking | `server/group/*`, `shared/group.ts`, `web/src/components/groups/*` |
 | Context & voice | `server/context/*`, `web/src/voice/*`, `web/src/utils/split.ts` |
-| Evaluations & saved evidence | `evals/*`, [VERIFICATION.md](VERIFICATION.md), [gemini-report.md](gemini-report.md), [local-eval.json](local-eval.json) |
+| Evaluations & saved evidence | `evals/*`, [VERIFICATION.md](VERIFICATION.md), gemini-report.md (archive file `gemini-report.md`), local-eval.json (archive file `local-eval.json`) |
 
 ## Items Requiring Independent Verification
 

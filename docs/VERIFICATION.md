@@ -1,5 +1,7 @@
 # Verification Evidence
 
+> Archive files referenced by name are omitted from this public checkout. See the [review inventory](SOURCE_REVIEW.md) for current source comparisons.
+
 > **Owner / Maintainer:** Suyash  
 > Consolidated record of actual saved verification outputs in this workspace. **Zero metrics are fabricated.**
 
@@ -30,15 +32,15 @@ node scripts/check-availability.mjs
 
 | Suite | Result | Source Artifact |
 |---|---|---|
-| **Offline unit tests (`npm test`)** | **155 passed, 0 failed, 0 skipped** (`12,716 ms`) | [unit-results.txt](unit-results.txt) |
-| **PostgreSQL / MCP / Genie / Group / Context / Harness integration (`verify:db`)** | **144 passed, 0 failed, 2 skipped** (opt-in live Gemini smokes; `156,611 ms`) | [integration-results.txt](integration-results.txt) |
+| **Offline unit tests (`npm test`)** | **155 passed, 0 failed, 0 skipped** (`12,716 ms`) | unit-results.txt (archive file `unit-results.txt`) |
+| **PostgreSQL / MCP / Genie / Group / Context / Harness integration (`verify:db`)** | **144 passed, 0 failed, 2 skipped** (opt-in live Gemini smokes; `156,611 ms`) | integration-results.txt (archive file `integration-results.txt`) |
 | **Total deterministic offline checks** | **299 / 299 passed** (`0` failed) | Combined `unit-results.txt` + `integration-results.txt` |
-| **Live Gemini smoke tests (`gemini-3.5-flash-lite`)** | **2 passed, 0 failed** (`32,262 ms`; chat discovery + normal `₹544` + high-value `₹2,280` 2-stage flow) | [gemini-smoke.txt](gemini-smoke.txt) |
+| **Live Gemini smoke tests (`gemini-3.5-flash-lite`)** | **2 passed, 0 failed** (`32,262 ms`; chat discovery + normal `₹544` + high-value `₹2,280` 2-stage flow) | gemini-smoke.txt (archive file `gemini-smoke.txt`) |
 
 ## 2. Saved 40-Case Evaluation Benchmarks (Local Edition)
 
 ### A. Keyless Local Mode (`evals/local.ts`)
-Source: [local-eval.json](local-eval.json)
+Source: local-eval.json (archive file `local-eval.json`)
 
 | Metric | Value |
 |---|---|
@@ -54,7 +56,7 @@ Source: [local-eval.json](local-eval.json)
 - **Agent / follow-up (2):** Case `4` (`"something nice"`) and Case `39` (`"make it two"` → follow-up `"Show me vegetarian dosa options."` in Delhi, where the supplied dataset has 0 vegetarian dosas).
 
 ### B. Full Live Gemini Evaluation (`gemini-3.5-flash-lite`, `genie-v2-agent`)
-Sources: [gemini-report.md](gemini-report.md), [gemini-results.json](gemini-results.json), [case-27-retry.md](case-27-retry.md) (base commit `3e12cab8a4e73fae795acdda20c3de062c993f4d`)
+Sources: gemini-report.md (archive file `gemini-report.md`), gemini-results.json (archive file `gemini-results.json`), case-27-retry.md (archive file `case-27-retry.md`) (base commit `3e12cab8a4e73fae795acdda20c3de062c993f4d`)
 
 | Metric | Value |
 |---|---|
@@ -70,7 +72,7 @@ Sources: [gemini-report.md](gemini-report.md), [gemini-results.json](gemini-resu
 **Exact 8 misses in the 40-case Gemini run:**
 - **Catalogue-limited (5):** Cases `5`, `15`, `20`, `29`, `34` (Case `20` additionally flagged `safe_unavailable: false` because Gemini returned savory `Bhel Puri` / `Pav Bhaji` and mis-named `"Pav Bhaji"` as `"Pav Puri"` in prose — zero cart/order side effects!).
 - **Agent clarification / follow-up (2):** Case `4` (`"something nice"` returned Paneer dishes instead of asking one clarifying question) and Case `39` (Delhi follow-up asked for vegetarian dosa).
-- **Transient harness timeout (1):** Case `27` timed out at `121 s` pacing; standalone retry ([case-27-retry.md](case-27-retry.md)) **PASSED** (`6` MCP calls, `6` HTTP reqs, `9,110 ms` app latency, `$0.007389`, `0` violations).
+- **Transient harness timeout (1):** Case `27` timed out at `121 s` pacing; standalone retry (case-27-retry.md (archive file `case-27-retry.md`)) **PASSED** (`6` MCP calls, `6` HTTP reqs, `9,110 ms` app latency, `$0.007389`, `0` violations).
 
 ## 3. Historical archive audit (26 Dec 2026)
 
@@ -87,11 +89,11 @@ Checks run directly in `a:\Download_temp\TwiggyGenie-Final\TwiggyGenie`:
 ## 4. Historical Upstream Reports (Preserved Unchanged)
 
 The following files reflect earlier upstream release checkpoints and are retained untouched for auditability:
-- [evals/evidence/REPORT.md](../evals/evidence/REPORT.md) (P6-E `30/40`)
-- [evals/evidence/RELEASE_REPORT.md](../evals/evidence/RELEASE_REPORT.md) (P16-B `32/40`)
-- [evals/evidence/HINGLISH_REPORT.md](../evals/evidence/HINGLISH_REPORT.md) (P12-A `7/8`)
-- [evals/evidence/HINGLISH_H03_REGRESSION.md](../evals/evidence/HINGLISH_H03_REGRESSION.md) (H03 pass)
-- [evals/evidence/HINGLISH_RELEASE_REPORT.md](../evals/evidence/HINGLISH_RELEASE_REPORT.md) (P16-B `8/8`)
+- evals/evidence/REPORT.md (archive file `REPORT.md`) (P6-E `30/40`)
+- evals/evidence/RELEASE_REPORT.md (archive file `RELEASE_REPORT.md`) (P16-B `32/40`)
+- evals/evidence/HINGLISH_REPORT.md (archive file `HINGLISH_REPORT.md`) (P12-A `7/8`)
+- evals/evidence/HINGLISH_H03_REGRESSION.md (archive file `HINGLISH_H03_REGRESSION.md`) (H03 pass)
+- evals/evidence/HINGLISH_RELEASE_REPORT.md (archive file `HINGLISH_RELEASE_REPORT.md`) (P16-B `8/8`)
 
 ## 5. How to Reproduce Locally
 
@@ -230,3 +232,17 @@ Local Chrome probes ran with `node .local/ui-check/<name>.cjs https://twiggy-gen
 | group-filter | Empty selection disabled. Sweet Corner 85 selected after filtering. Excess budget blocked |
 | hosted-activity | ₹272 Mysore Masala Dosa, one matched restaurant. Document widths 1440 and 390 |
 | live-nav and live-drawers | Five views with zero page errors. Escape, resize, focus and reopen checks passed |
+
+
+## Group checkout refresh
+
+Revision 9f67e29. In two Chrome tabs for the same demo user, open a group, add a dish and request checkout review. Change the quantity in the other tab. Refresh the first tab. The obsolete approval must disappear. The original screen retained it.
+
+Local disposable PostgreSQL checks
+
+- `npm.cmd run demo:windows -- --verify` passed 166 unit tests and 155 of 157 database and evaluation tests. Two provider tests skipped. Keyless evaluation recorded 33 successes in 40 cases and zero unsafe outcomes.
+- `npm.cmd run review:windows` completed the nine-tool walkthrough and removed its schema.
+- `npm.cmd run test:chat:live` and `npm.cmd run test:genie:live` each passed one test.
+- After test edits, `node --test tests/group-basket.integration.ts` passed 4, `node --test tests/group.integration.ts` passed 4 and `node --test tests/group-checkout.integration.ts` passed 9. `npm.cmd run typecheck` exited 0.
+
+Hosted checks on 9f67e29 returned HTTP 200 at /, /live and /health. The public MCP checks passed a single-approval INR 272 preview and a two-approval INR 2176 simulated checkout, private tracking and cancellation. Chrome verified the two-tab refresh, lookup abort, filter reset, search trace at 1440 and 390 pixels, five views and drawer keyboard handling. These browser probes ran from the local workspace.

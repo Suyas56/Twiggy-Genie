@@ -69,3 +69,5 @@ Codex added a read-only recovery path for malformed first-step search responses,
 
 Codex verified the hosted search and lookup fix and updated Explore to request the default page immediately after clearing filters. The local Chrome test checked the same query before and after the change.
 Codex verified revision 173d74d through the public app, health endpoints and nine MCP tools. The following evidence commit changes documentation only.
+
+Codex updated group workspace lifecycle and review state, exercised simultaneous invite revocation and joining, fixed the cross-city fixture, and strengthened event stream assertions. The review inventory records four further full reads. The public documentation distinguishes omitted archive reports from included evidence.

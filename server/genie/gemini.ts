@@ -1,5 +1,4 @@
-import { createGoogle } from '@ai-sdk/google';
-import { APICallError, generateText, jsonSchema, tool, type ModelMessage } from 'ai';
+import type { ModelMessage } from 'ai';
 import { z } from 'zod';
 import { proposedAction } from '../../shared/genie.ts';
 import { geminiError, retryGemini, type RequestGate } from './gemini-retry.ts';
@@ -19,6 +18,10 @@ export function createGeminiProvider(apiKey: string, modelId = defaultGeminiMode
     const exchange: ModelMessage[] = [];
     let pending: { id: string; name: string }[] = [];
     return async (input: ProviderInput) => {
+      // Node caches these modules. Health checks and external MCP calls need neither SDK.
+      const [{ createGoogle }, { APICallError, generateText, jsonSchema, tool }] =
+        await Promise.all([import('@ai-sdk/google'), import('ai')]);
+      if (input.signal.aborted) throw new ProviderFailure('TURN_CANCELLED');
       const started = performance.now();
       const expires = input.deadline ?? started + providerTimeoutMs;
       const directTimeout = input.deadline === undefined ? AbortSignal.timeout(providerTimeoutMs) : undefined;

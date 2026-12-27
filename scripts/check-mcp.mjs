@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { startupRead } from '../shared/startup.ts';
 
 const args = process.argv.slice(2);
 if (args.length && (args.length !== 1 || args[0] !== '--live')) {
@@ -9,6 +10,15 @@ if (args.length && (args.length !== 1 || args[0] !== '--live')) {
 }
 const origin = args.length ? 'https://twiggy-genie-suyas56.onrender.com' : 'http://127.0.0.1:3197';
 const clients = [];
+// A sleeping host may return a transient gateway error before Node starts.
+// Only retry the readiness GET. Never replay a token request or a tool call.
+async function waitForService() {
+  const signal = AbortSignal.timeout(120_000);
+  const response = await startupRead(origin + '/health', signal, [1000, 2000, 4000, 8000, 16000, 32000]);
+  if (!response.ok || (await response.json()).status !== 'ok') {
+    throw new Error('Health check failed with HTTP ' + response.status);
+  }
+}
 async function connect() {
   const res = await fetch(origin + '/api/eval/token', {
     method: 'POST', redirect: 'error', headers: {'Content-Type':'application/json'},
@@ -29,6 +39,7 @@ async function call(client, name, args={}) {
   return result.structuredContent;
 }
 try {
+  if (args.length) await waitForService();
   const a = await connect();
   const b = await connect();
   const names = (await a.listTools()).tools.map(t=>t.name);

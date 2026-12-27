@@ -15,6 +15,7 @@ import type {
   RestaurantSearchResponseDto,
 } from '../types/contracts.ts';
 import { chatTurn, conversationHistory } from '../../../shared/chat.ts';
+import { startupRead } from '../../../shared/startup.ts';
 import { genieContextResponse } from '../../../shared/context.ts';
 import type { GenieContextDto } from '../types/contracts.ts';
 
@@ -91,13 +92,15 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     headers['Content-Type'] = 'application/json';
   }
 
-  const response = await fetch(path, {
-    method,
-    headers,
-    credentials: 'same-origin',
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-    signal: options.signal,
-  });
+  const response = method === 'GET' && path === '/api/me'
+    ? await startupRead(path, options.signal, [750, 1500, 3000])
+    : await fetch(path, {
+      method,
+      headers,
+      credentials: 'same-origin',
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+      signal: options.signal,
+    });
 
   if (!response.ok) {
     throw await parseApiError(response);

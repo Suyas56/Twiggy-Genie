@@ -124,6 +124,17 @@ export function OrdersView({
     return items.sort((a, b) => b.createdAt - a.createdAt);
   }, [filter, groupOrders, personalOrders]);
 
+  const lookupRequest = useRef<AbortController | null>(null);
+  useEffect(() => {
+    setLookupBusy(false);
+    setLookupError(null);
+    setLookupId('');
+    return () => {
+      lookupRequest.current?.abort();
+      lookupRequest.current = null;
+    };
+  }, [currentUserId]);
+
   const handleLookup = async (event: FormEvent) => {
     event.preventDefault();
     const trimmed = lookupId.trim();
@@ -131,13 +142,18 @@ export function OrdersView({
       setLookupError('Enter an order UUID to look up.');
       return;
     }
+    if (lookupRequest.current) return;
+    const request = new AbortController();
+    lookupRequest.current = request;
     setLookupError(null);
     setLookupBusy(true);
     try {
-      const order = await ordersApi.get(trimmed);
+      const order = await ordersApi.get(trimmed, request.signal);
+      if (request.signal.aborted) return;
       onOrderLoaded(order);
-      setLookupId('');
+      setLookupId(current => current.trim() === trimmed ? '' : current);
     } catch (err) {
+      if (request.signal.aborted) return;
       if (err instanceof ApiClientError && err.status === 401) {
         onAuthExpired();
         return;
@@ -150,7 +166,10 @@ export function OrdersView({
           : 'Could not look up that order right now.'
       );
     } finally {
-      setLookupBusy(false);
+      if (lookupRequest.current === request) {
+        lookupRequest.current = null;
+        setLookupBusy(false);
+      }
     }
   };
 

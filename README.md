@@ -21,6 +21,10 @@ Choose **Try Genie — Demo account**. The first load can take over a minute whi
 
 In the hosted check, Sweet Corner 85 offered a regular Mysore Masala Dosa for ₹272. Suggestions can vary. Filters use simulated catalogue labels and cannot establish real-world allergy safety.
 
+**Try a returning customer request.** After a personal order has reached delivery, send `Show my usual` or `My usual from Sweet Corner 85?` in the same account. Genie ranks previously ordered dishes by frequency, breaking ties by recency. It checks current availability and restrictions through MCP before showing cards. Nothing is added automatically. A new account gets a clarification.
+
+**Try voice and language controls.** Select English or Hindi, grant microphone access if prompted, check the editable transcript, then send it. Use **Read aloud** for playback. You can also type `Kuch spicy veg dikhao, 300 rupees ke andar, bina peanut ke.` The chat streams tool activity and results over SSE. Assistant prose is delivered as a complete message. Order status updates appear in the tracking card.
+
 **Try a group order.** Open **Group orders**, create a basket and open its invitation in a separate private browser session. Each member shops with their own dietary restrictions. Only the host can check out.
 
 [Mobile view](docs/edition-mobile.png) · [Group ordering](docs/GROUP_ORDERING.md) · [Reviewer guide](docs/REVIEW.md)
@@ -36,6 +40,8 @@ node scripts/check-mcp.mjs --live
 
 The script creates two synthetic clients, discovers all nine MCP tools, adds a dish to one basket, checks that the second stays empty and verifies a ₹272 preview. It stops before placement. Omit `--live` to check a local demo on port 3197.
 
+On Render Free, a sleeping instance can take over a minute to start. The hosted check waits for [database readiness](https://twiggy-genie-suyas56.onrender.com/health) before creating accounts. For a manual test, wait for HTTP 200 and `{"status":"ok"}` there first. If the gateway returns 502 before the page loads, wait for readiness and refresh. After a checkout interruption, check **Orders** before attempting another purchase.
+
 For your own client, send a JSON request to create an isolated evaluation identity.
 
 ```sh
@@ -43,6 +49,13 @@ curl -sS https://twiggy-genie-suyas56.onrender.com/api/eval/token -H 'Content-Ty
 ```
 
 Keep the returned token private. Set `Authorization: Bearer <token>` on Streamable HTTP requests to `https://twiggy-genie-suyas56.onrender.com/mcp`.
+
+### Use MCP Inspector
+
+1. Create an evaluation token with the command above. Keep it out of screenshots, logs and source control.
+2. In MCP Inspector select **Streamable HTTP**, use the endpoint above and add the bearer header. Connect and choose **List Tools**.
+3. Run `get_menu` with `{"restaurant_id":"R085","max_price":300}`. With the example profile, look for `D2114` at ₹272. This read was verified with MCP Inspector CLI 2.21.0.
+4. Try `add_to_cart` with `{"dish_id":"D2114","quantity":1}`, then `view_cart` and `preview_order`. Stop there to avoid placing even a simulated order. External clients can lower an active budget but cannot increase it.
 
 | Stage | Tools |
 | --- | --- |
@@ -59,9 +72,22 @@ The React client sends a request to Express. The Gemini or local planner uses MC
 
 ## Results and limits
 
-The local run passed **166 unit tests** and **172 database and evaluation checks**. Two live provider tests skipped. The 15 additional scenarios are author-created checks, separate from the official hidden tasks.
+The local run passed **170 unit tests** and **172 database and evaluation checks**. Two live provider tests skipped. The 15 additional scenarios are author-created checks, separate from the official hidden tasks.
 
-The keyless planner passed **33 of 40** supplied cases with **zero unsafe outcomes recorded**. For each of the seven misses, the requested city had no matching dish before eligibility checks. All seven count as misses. This is a local evaluation, separate from the hosted smoke tests. See [verification](docs/VERIFICATION.md) and [test notes](docs/TESTING.md).
+### End-to-end local evaluation
+
+Run `npm run eval:local` with the authorized dataset and a disposable loopback test database. See [reproduction steps](docs/REVIEW.md#reproduce-the-local-results). The run at 2026-12-27T13:32:43.602Z used the real chat and MCP services with the local planner. Latency is per task on this machine.
+
+| Metric | Measured result |
+| --- | ---: |
+| Task success | 33 / 40 (82.5%) |
+| Cases with committed or exposed constraint violations | 0 |
+| Cases with attempted violations | 0 |
+| Average MCP tool calls per task | 3.625 |
+| Average task latency | 407 ms |
+| Total model cost | USD 0 (no provider requests) |
+
+For cases 4, 5, 15, 20, 29, 34 and 39, the requested city had no matching dish before eligibility checks. All seven count as misses. This is a local evaluation, separate from the hosted smoke tests. See [verification](docs/VERIFICATION.md) and [test notes](docs/TESTING.md).
 
 If Gemini returns malformed output before any tool runs on an explicit search, the read-only local planner can query the catalogue through MCP. The response is labeled **Local mode**. This recovery cannot place an order.
 

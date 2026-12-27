@@ -4,7 +4,7 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 
 | Path | Lines | Snapshot | Manual read |
 |---|---:|---|---|
-| [web/src/api/client.ts](../web/src/api/client.ts) | 252 | Equal | Read |
+| [web/src/api/client.ts](../web/src/api/client.ts) | 255 | Different or absent | Read |
 | [web/src/api/group-client.ts](../web/src/api/group-client.ts) | 227 | Different or absent | Read |
 | [web/src/api/group-stream.ts](../web/src/api/group-stream.ts) | 184 | Different or absent | Read |
 | [web/src/api/order-history.ts](../web/src/api/order-history.ts) | 40 | Equal | Read |
@@ -72,7 +72,7 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [tests/genie-language.test.ts](../tests/genie-language.test.ts) | 231 | Equal | Read |
 | [tests/genie-preferences.test.ts](../tests/genie-preferences.test.ts) | 46 | Equal | Read |
 | [tests/genie-provider.test.ts](../tests/genie-provider.test.ts) | 140 | Equal | Read |
-| [tests/genie.integration.ts](../tests/genie.integration.ts) | 889 | Different or absent | Pending |
+| [tests/genie.integration.ts](../tests/genie.integration.ts) | 900 | Different or absent | Pending |
 | [tests/group-basket.integration.ts](../tests/group-basket.integration.ts) | 375 | Different or absent | Read |
 | [tests/group-checkout.integration.ts](../tests/group-checkout.integration.ts) | 738 | Different or absent | Read |
 | [tests/group-frontend.test.ts](../tests/group-frontend.test.ts) | 70 | Different or absent | Read |
@@ -86,4 +86,5 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [tests/policy.test.ts](../tests/policy.test.ts) | 93 | Different or absent | Read |
 | [tests/postgres.integration.ts](../tests/postgres.integration.ts) | 1143 | Different or absent | Pending |
 | [tests/test-database.ts](../tests/test-database.ts) | 24 | Equal | Read |
+| [tests/startup.test.ts](../tests/startup.test.ts) | 41 | Different or absent | Read |
 | [tests/voice-speech.test.ts](../tests/voice-speech.test.ts) | 731 | Equal | Pending |

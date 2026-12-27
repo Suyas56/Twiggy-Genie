@@ -1,3 +1,4 @@
+import { canonicalAllergen } from '../shared/allergens.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadCatalogue } from '../scripts/catalogue.ts';
@@ -64,8 +65,18 @@ test('multilingual checkout, allergy enforcement, H03 discovery, and negated can
         const events = await user.submit(conv, message('३०० रुपये के अंदर जैन खाना, मूंगफली से एलर्जी है'));
         const sug = findEvent(events, 'suggestions');
         assert.ok(sug, 'expected suggestions event for H03');
-        assert.ok(sug.dishes.every(d => d.price <= 300), 'all H03 dishes must be <= 300');
-        assert.ok(!sug.dishes.some(d => d.id === 'D0031'), 'peanut dish D0031 must be excluded');
+        assert.ok(sug.dishes.length > 0, 'an empty recommendation list cannot demonstrate filtering');
+        for (const card of sug.dishes) {
+          const dish = source.dishes.find(item => item.id === card.id);
+          assert.ok(dish, 'suggestions must resolve to a catalogue entry');
+          assert.equal(card.restaurant_id, dish.restaurant_id);
+          assert.equal(card.price, dish.price);
+          assert.ok(dish.price <= 300);
+          assert.equal(dish.veg_type, 'veg');
+          assert.equal(dish.jain_friendly, true);
+          assert.ok(Array.isArray(dish.allergens));
+          assert.ok(!dish.allergens.map(canonicalAllergen).includes('peanut'), dish.id);
+        }
         assert.equal(findEvent(events, 'error'), undefined);
       }
 

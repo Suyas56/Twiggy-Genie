@@ -569,3 +569,84 @@ test('search and menu results omit all eight injected descriptions and preserve 
     assert.equal(await db.order.count({ where: { user_id: userId } }), 0);
   }
 });
+
+// Independent reviewer scenarios. Each uses a fresh bearer and the production HTTP transport.
+for (const [label, cap, visible] of [
+  ['below', 271, false], ['exact', 272, true], ['above', 273, true]
+] as const) {
+  test('Reviewer: menu price ' + label + ' boundary with combined diet and ETA', async () => {
+    const { client } = await identity();
+    const menu = await ok(client, 'get_menu', { restaurant_id: 'R085', diet: 'veg', max_price: cap, max_eta_minutes: 1440 });
+    assert.equal(menu.dishes.some(d => d.id === dosa.dish_id), visible);
+    assert(menu.dishes.every(d => d.price <= cap));
+  });
+}
+
+test('Reviewer: ETA one minute below the quoted time removes a specific dish', async () => {
+  const { client } = await identity();
+  const restaurant_id = 'R085';
+  const find = (max_eta_minutes: number) => ok(client, 'get_menu', { restaurant_id, max_eta_minutes });
+  const item = (await find(1440)).dishes.find(d => d.id === dosa.dish_id);
+  assert(item && item.eta_minutes > 0);
+  assert((await find(item.eta_minutes)).dishes.some(d => d.id === item.id));
+  assert(!(await find(item.eta_minutes - 1)).dishes.some(d => d.id === item.id));
+});
+
+for (const [label, item, error] of [
+  ['allergen', { dish_id: 'D0156', quantity: 1 }, 'ALLERGEN_CONFLICT'],
+  ['wrong restaurant', { ...dosa, restaurant_id: 'R001' }, 'MENU_MISMATCH'],
+  ['budget', { ...dosa, budget: 271 }, 'BUDGET_EXCEEDED'],
+  ['unknown dish', { dish_id: 'D9999', quantity: 1 }, 'NOT_FOUND'],
+  ['cross-city', { dish_id: 'D1077', quantity: 1 }, 'OUTSIDE_CITY']
+] as const) {
+  test('Reviewer: recover after ' + label + ' rejection without a residual basket', async () => {
+    const { client } = await identity();
+    const before = await ok(client, 'view_cart', {});
+    await failure(client, 'add_to_cart', item, error);
+    assert.deepEqual(await ok(client, 'view_cart', {}), before);
+    assert.equal((await ok(client, 'add_to_cart', dosa)).total, 272);
+  });
+}
+
+for (const quantity of [1, 2, 8] as const) {
+  test('Reviewer: exact total survives a rejected increment at quantity ' + quantity, async () => {
+    const budget = quantity * 272;
+    const { client } = await identity({ ...profile, budget });
+    const cart = await ok(client, 'add_to_cart', { ...dosa, quantity });
+    await failure(client, 'add_to_cart', dosa, 'BUDGET_EXCEEDED');
+    assert.deepEqual(await ok(client, 'view_cart', {}), cart);
+    const preview = await ok(client, 'preview_order', {});
+    assert.equal(preview.cart.total, budget);
+    assert.equal(preview.confirmations_required, quantity === 8 ? 2 : 1);
+  });
+}
+
+test('Reviewer: a failed quantity edit preserves a valid approval', async () => {
+  const { client } = await identity();
+  await ok(client, 'add_to_cart', dosa);
+  const { confirmation_id } = await ok(client, 'preview_order', {});
+  await failure(client, 'edit_cart', { action: 'set_quantity', dish_id: dosa.dish_id, quantity: 2 }, 'BUDGET_EXCEEDED');
+  const order = await ok(client, 'place_order', { confirmation_id });
+  assert(order.status === 'PLACED' && order.total === 272);
+});
+
+test('Reviewer: clearing then rebuilding the identical basket requires a fresh preview', async () => {
+  const { client } = await identity();
+  await ok(client, 'add_to_cart', dosa);
+  const { confirmation_id } = await ok(client, 'preview_order', {});
+  await ok(client, 'edit_cart', { action: 'clear' });
+  await ok(client, 'add_to_cart', dosa);
+  await failure(client, 'place_order', { confirmation_id }, 'PREVIEW_STALE');
+  assert.notEqual((await ok(client, 'preview_order', {})).confirmation_id, confirmation_id);
+});
+
+test('Reviewer: injected description stays absent when searching with an active checkout', async () => {
+  const store = restaurants.find(r => r.id === 'R007');
+  assert(store?.description);
+  const { client } = await identity({ ...profile, allergens: [], diet: 'nonveg', budget: 2000 });
+  await ok(client, 'add_to_cart', dosa);
+  const preview = await ok(client, 'preview_order', {});
+  const menu = await ok(client, 'get_menu', { restaurant_id: store.id });
+  assert(!JSON.stringify(menu).includes(store.description));
+  assert.deepEqual(await ok(client, 'view_cart', {}), preview.cart);
+});

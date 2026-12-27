@@ -36,4 +36,4 @@
 
 ## Publication record
 
-The maintainer confirmed permission to publish the shared code and assets. The starting archive shared substantial source and visual assets with another public implementation at revision `3e12cab8a4e73fae795acdda20c3de062c993f4d`. Archived evaluation reports reference that revision. The available records do not establish who wrote the shared files first. Import commits document packaging of this edition. Competition eligibility is a separate determination.
+The maintainer confirmed permission to publish the shared code and assets. The starting archive shared substantial source and visual assets with another public implementation of the same brief (revision 3e12cab8a4e73fae795acdda20c3de062c993f4d). Archived evaluation reports reference that revision. The available records do not establish who wrote the shared files first. Import commits document packaging of this edition. Competition eligibility is a separate determination.

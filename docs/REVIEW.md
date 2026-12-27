@@ -4,11 +4,17 @@
 
 > **Owner / Maintainer:** Suyash
 
-## Three-Line Description
+## Three-line description
 
-Twiggy Genie helps users discover meals, manage personal or collaborative group baskets, split bills, and approve simulated orders in English, Hindi, and Hinglish.  
-A TypeScript/Express 5 host routes every agent tool call through an authenticated `/mcp` server backed by PostgreSQL transactions, `xmin`-bound confirmation receipts, and code-enforced diet/allergen/budget guardrails.  
-The demo runs locally. See [current verification](VERIFICATION.md#tracking-and-provider-review) for the latest results. Provider grounding has scripted coverage. The historical Gemini misses still require live revalidation. Review [provenance](PROVENANCE.md) before external submission.
+Twiggy Genie helps people find meals in English, Hindi or Hinglish, share a basket and approve simulated orders.
+React and TypeScript connect to nine MCP tools. PostgreSQL transactions and server checks enforce budgets, dietary restrictions and checkout approvals.
+Next, improve suggestions when a city has no matching dish and retest those cases with Gemini.
+
+## Start the hosted demo
+
+[Open Twiggy Genie](https://twiggy-genie-suyas56.onrender.com) and choose **Try Genie — Demo account**. Allow a minute for the free service to wake up. Ask for a vegetarian Mysore Masala Dosa under INR 300 without peanuts. Expand **Genie's Activity**, inspect the matched restaurant and review the basket before confirming. Orders are simulated.
+
+The [verification log](VERIFICATION.md#group-checkout-refresh) separates hosted checks from local results. The keyless evaluation passed 33 of 40 cases. Seven had no matching dish in the requested city and still count as misses. See [source provenance](PROVENANCE.md) and the [review inventory](SOURCE_REVIEW.md) for shared code and pending reads.
 
 ## Automated demonstration
 

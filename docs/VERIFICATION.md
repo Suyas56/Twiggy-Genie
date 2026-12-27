@@ -246,3 +246,5 @@ Local disposable PostgreSQL checks
 - After test edits, `node --test tests/group-basket.integration.ts` passed 4, `node --test tests/group.integration.ts` passed 4 and `node --test tests/group-checkout.integration.ts` passed 9. `npm.cmd run typecheck` exited 0.
 
 Hosted checks on 9f67e29 returned HTTP 200 at /, /live and /health. The public MCP checks passed a single-approval INR 272 preview and a two-approval INR 2176 simulated checkout, private tracking and cancellation. Chrome verified the two-tab refresh, lookup abort, filter reset, search trace at 1440 and 390 pixels, five views and drawer keyboard handling. These browser probes ran from the local workspace.
+
+Hosted recheck for the submission guide returned 200 at /, /health and /live. node scripts/check-mcp.mjs --live discovered nine tools, isolated carts and verified a simulated INR 272 preview. Chrome showed the dish at 1440 and 390 pixels. A pattern scan of 269 Git blobs through e75e206 found no matches for the selected credential formats. This is a limited check.

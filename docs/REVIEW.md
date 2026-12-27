@@ -78,3 +78,11 @@ For a code walkthrough, open [the shared stream lifecycle](../server/streams/sub
 - Public HTTPS URL, uptime, reverse proxy SSE buffering (`X-Accel-Buffering: no`), and production secrets.
 - Competition eligibility, solo-work rules, repository commit history, and attribution ([PROVENANCE.md](PROVENANCE.md)).
 - Real microphone dictation, audible TTS playback, cross-device group invites, and optional `WEATHER_ENABLED=true` eligibility.
+
+## Demonstrate a failed search and recovery
+
+Ask for two saffron moon dumplings with a total budget of INR 300. When there is no eligible match, use **Show alternatives**. Inspect the unit prices, verify that two portions stay within the cap and check that the cart is unchanged. The scripted integration test checks this path without using a real provider. Gemini wording can vary.
+
+For the checkout walkthrough, explain why a rejected edit preserves approval but clearing and rebuilding an identical basket invalidates it. The first leaves the revision unchanged. The second changes the revision even though the final price matches. See [checkout](../server/commerce/checkout.ts) and the [MCP scenarios](../tests/mcp.integration.ts).
+
+An external MCP client can set a new whole-cart budget on add. The client must obtain the user's consent. Chat separately checks user intent. A saved budget is a default under this contract.

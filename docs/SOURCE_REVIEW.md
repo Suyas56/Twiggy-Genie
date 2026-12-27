@@ -58,7 +58,7 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [web/src/voice/speech.ts](../web/src/voice/speech.ts) | 1056 | Equal | Pending |
 | [web/src/voice/useVoiceControls.ts](../web/src/voice/useVoiceControls.ts) | 162 | Equal | Read |
 | [tests/activity.test.ts](../tests/activity.test.ts) | 35 | Different or absent | Read |
-| [tests/chat.integration.ts](../tests/chat.integration.ts) | 1060 | Different or absent | Pending |
+| [tests/chat.integration.ts](../tests/chat.integration.ts) | 1075 | Different or absent | Pending |
 | [tests/checkout.test.ts](../tests/checkout.test.ts) | 50 | Different or absent | Read |
 | [tests/commerce.test.ts](../tests/commerce.test.ts) | 63 | Different or absent | Read |
 | [tests/context.integration.ts](../tests/context.integration.ts) | 306 | Equal | Read |
@@ -80,7 +80,7 @@ Compared with the pinned public revision `3e12cab8a4e73fae795acdda20c3de062c993f
 | [tests/group.test.ts](../tests/group.test.ts) | 230 | Equal | Read |
 | [tests/http.test.ts](../tests/http.test.ts) | 76 | Equal | Read |
 | [tests/local.test.ts](../tests/local.test.ts) | 56 | Different or absent | Read |
-| [tests/mcp.integration.ts](../tests/mcp.integration.ts) | 571 | Equal | Pending |
+| [tests/mcp.integration.ts](../tests/mcp.integration.ts) | 652 | Different or absent | Pending |
 | [tests/order-events.integration.ts](../tests/order-events.integration.ts) | 405 | Equal | Read |
 | [tests/order-events.test.ts](../tests/order-events.test.ts) | 325 | Equal | Read |
 | [tests/policy.test.ts](../tests/policy.test.ts) | 93 | Different or absent | Read |

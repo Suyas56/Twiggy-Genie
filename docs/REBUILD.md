@@ -72,3 +72,5 @@ Reviewed AuthView and PreferencesView signup, profile validation and account act
 Additional full reads covered context.integration.ts and genie-language.test.ts. Checked synthetic weather outages, authentication and scope of restrictions in mixed allergy and spending requests. The inventory lists 15 files pending a full source read.
 
 Read GroupWorkspace.tsx, group-basket.integration.ts, group.integration.ts and group-checkout.integration.ts in full. Scoped group state to the signed-in user and group, cancelled outdated reads and cleared approvals superseded by a new revision. The two-tab Chrome reproduction failed before this change and passed locally afterwards. Eleven files remain pending. Same-path normalized whole-file matches remain in 27 of 53 frontend files and 14 of 30 tests.
+
+The latest comparison found 27 of 53 frontend files and 13 of 30 tests equal at the same path after newline normalization. Eleven manual reads remain outstanding. The MCP suite gained 15 functional scenarios. Editing a test does not establish its original authorship.

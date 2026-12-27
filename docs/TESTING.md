@@ -91,3 +91,7 @@ Preserved unchanged under `evals/evidence/` (upstream checkpoints) and `docs/`:
 The group client rerun reproduced local misses 4, 5, 15, 20, 29, 34 and 39. The availability check found no matching dish in the requested city for each. Keep all seven in the denominator. See [browser verification](VERIFICATION.md#group-client-and-browser-verification).
 
 For mobile regression testing open Menu or Basket at 390px. Escape should restore focus. Reopen and widen to 1179px, then 1180px. The modal should persist at 1179 and close at 1180. Return to mobile and verify both close buttons. Approval clock tests now include the last millisecond before expiry.
+
+## Fifteen additional MCP scenarios
+
+Run `npm run build` then `node --test --test-name-pattern="Reviewer:" tests/mcp.integration.ts` with the supplied catalogue and a disposable loopback TEST_DATABASE_URL. The tests use fresh identities and the HTTP transport. They cover three price boundaries, an ETA boundary, five rejection and recovery paths, three exact basket caps, a rejected edit, a cleared and rebuilt basket and an injected restaurant description during checkout. These are independent scenarios, not the organizers' private tasks.

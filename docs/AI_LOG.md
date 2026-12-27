@@ -73,3 +73,5 @@ Codex verified revision 173d74d through the public app, health endpoints and nin
 Codex updated group workspace lifecycle and review state, exercised simultaneous invite revocation and joining, fixed the cross-city fixture, and strengthened event stream assertions. The review inventory records four further full reads. The public documentation distinguishes omitted archive reports from included evidence.
 
 Codex corrected the hosted demo instructions and drafted the three-line description. No application code changed.
+
+Codex added MCP boundary and recovery tests, checked replay of a synthetic Gemini signature and added an opt-in alternative search after empty provider results. The updated chat test verifies the two-portion budget, absence of further provider calls and unchanged cart. The model evaluation and independent MCP scenarios are separate measurements.

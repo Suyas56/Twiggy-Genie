@@ -248,3 +248,11 @@ Local disposable PostgreSQL checks
 Hosted checks on 9f67e29 returned HTTP 200 at /, /live and /health. The public MCP checks passed a single-approval INR 272 preview and a two-approval INR 2176 simulated checkout, private tracking and cancellation. Chrome verified the two-tab refresh, lookup abort, filter reset, search trace at 1440 and 390 pixels, five views and drawer keyboard handling. These browser probes ran from the local workspace.
 
 Hosted recheck for the submission guide returned 200 at /, /health and /live. node scripts/check-mcp.mjs --live discovered nine tools, isolated carts and verified a simulated INR 272 preview. Chrome showed the dish at 1440 and 390 pixels. A pattern scan of 269 Git blobs through e75e206 found no matches for the selected credential formats. This is a limited check.
+
+## Reviewer regression run for 8446fda
+
+- `npm.cmd run verify` built the project and passed 166 unit tests. After the alternative follow-up change, `npm.cmd run build` and `npm.cmd run typecheck` passed.
+- `npm.cmd run verify:db` on disposable PostgreSQL passed 170 tests, failed zero and skipped two live provider checks. This includes the 15 additional MCP cases. The synthetic Gemini replay passed without the missing-signature warning.
+- `npm.cmd run eval:local` ran all 40 local tasks. 33 succeeded, zero unsafe outcomes and zero attempted violations were recorded. `node scripts/check-local-report.mjs` and `node scripts/check-availability.mjs` confirmed the report and no matching city dish for IDs 4, 5, 15, 20, 29, 34 and 39. No full Gemini score is claimed.
+- `npm.cmd run review:windows` initially stopped on a mismatched port. With GENIE_DEMO_DB_PORT=58483 all five steps passed and the schema was removed.
+- Render reported the revision live. The home page, /live and /health returned HTTP 200. `node scripts/check-mcp.mjs --live` passed a single-approval INR 272 preview with isolated carts. Local hosted probes verified the two-stage INR 2176 simulation, private tracking, cancellation and stale approval removal across two browser tabs.
